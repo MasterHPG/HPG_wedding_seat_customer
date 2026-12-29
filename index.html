@@ -1,0 +1,3048 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
+function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
+r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
+var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
+function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
+function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
+function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
+function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
+function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
+function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
+f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
+function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
+h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
+marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
+function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
+document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3.5-flash-lite","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025","gemini-3-flash-preview","gemini-3.8-flash"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>品濬 &amp; 郁茜 · 婚禮座位查詢 | 涵花庭會館</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Serif TC & Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&amp;family=Noto+Serif+TC:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet">
+    <!-- html2canvas for High-Res PNG Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
+    <!-- QRCode.js for Wedding Guest Lookup QR Code -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
+
+    <style>
+        :root {
+            --ivory-bg: #FCFBF8;
+            --champagne-bg: #F4EEE3;
+            --gold-main: #C8AE82;
+            --gold-light: #DEC9A4;
+            --gold-bronze: #8C6D3F;
+            --sage-dark: #3D5245;
+            --sage-mid: #556B5B;
+            --sage-soft: #7A8E7E;
+            --espresso: #38312B;
+            --pillar-brown: #7A4B3A;
+        }
+
+        body {
+            font-family: 'Noto Serif TC', 'Georgia', serif;
+            background-color: #EFEAE1;
+            color: var(--espresso);
+            margin: 0;
+            padding: 0;
+        }
+
+        .font-display-en {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* 涵花庭海報主畫布：純白象牙至暖香檳漸層 */
+        .hans-poster {
+            background:
+                radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 255, 255, 0.94) 0%, rgba(252, 251, 248, 0) 70%),
+                radial-gradient(ellipse 65% 40% at 12% 100%, rgba(222, 201, 164, 0.22) 0%, transparent 65%),
+                radial-gradient(ellipse 65% 40% at 88% 100%, rgba(222, 201, 164, 0.20) 0%, transparent 65%),
+                linear-gradient(165deg, #FCFBF8 0%, #F9F5ED 52%, #F4EEE3 100%);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 24px 60px -15px rgba(56, 49, 43, 0.16), 0 4px 16px rgba(200, 174, 130, 0.18);
+        }
+
+        /* 宴會廳淡雅香檳幾何底紋 */
+        .ballroom-pattern {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.24;
+            background-image:
+                radial-gradient(circle at 24px 24px, rgba(200, 174, 130, 0.18) 1px, transparent 1px),
+                linear-gradient(45deg, transparent 48%, rgba(200, 174, 130, 0.08) 49%, rgba(200, 174, 130, 0.08) 51%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(200, 174, 130, 0.08) 49%, rgba(200, 174, 130, 0.08) 51%, transparent 52%);
+            background-size: 48px 48px;
+            z-index: 0;
+        }
+
+        /* 歐式新古典雙線香檳金框 */
+        .neoclassical-frame-outer {
+            position: absolute;
+            inset: 14px;
+            border: 1.5px solid rgba(200, 174, 130, 0.75);
+            pointer-events: none;
+            z-index: 2;
+        }
+        .neoclassical-frame-inner {
+            position: absolute;
+            inset: 20px;
+            border: 1px solid rgba(222, 201, 164, 0.55);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* 橫向純白星光走道 */
+        .bridal-aisle-horizontal {
+            background: linear-gradient(90deg,
+                rgba(255, 255, 255, 0.98) 0%,
+                rgba(255, 255, 255, 0.95) 80%,
+                rgba(255, 255, 255, 0.85) 100%
+            );
+            border: 1.5px solid rgba(200, 174, 130, 0.72);
+            box-shadow: 0 0 22px rgba(255, 255, 255, 0.95), 0 4px 14px rgba(200, 174, 130, 0.22);
+        }
+
+        /* 主桌：單一瓷白雙金環圓桌（無小椅子） */
+        .table-circle-main {
+            background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #FCF9F2 72%, #F1E5CF 100%);
+            border: 2.5px solid #C8AE82;
+            box-shadow:
+                0 0 0 4px #FCFBF8,
+                0 0 0 6px rgba(200, 174, 130, 0.58),
+                0 10px 24px -6px rgba(140, 109, 63, 0.26);
+            color: var(--sage-dark);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .table-circle-main:hover {
+            transform: translate(-50%, -50%) scale(1.06);
+            box-shadow:
+                0 0 0 4px #FFFFFF,
+                0 0 0 6.5px #C8AE82,
+                0 14px 28px -4px rgba(140, 109, 63, 0.36);
+        }
+
+        /* 賓客單一圓桌：純白珍珠質感 + 香檳金細框（無小椅子） */
+        .table-circle-filled {
+            background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #FBF8F1 75%, #F2E9DA 100%);
+            border: 2px solid #C8AE82;
+            box-shadow: 0 5px 14px -3px rgba(140, 109, 63, 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.95);
+            color: var(--espresso);
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .table-circle-filled:hover {
+            transform: translate(-50%, -50%) scale(1.08);
+            border-color: #8C6D3F;
+            box-shadow: 0 10px 22px -3px rgba(140, 109, 63, 0.28), 0 0 0 3.5px rgba(222, 201, 164, 0.45);
+        }
+
+        /* 預備桌 / 空白圓桌：淡雅象牙虛線圓 */
+        .table-circle-reserve {
+            background: rgba(255, 255, 255, 0.72);
+            border: 2px dashed #C8AE82;
+            box-shadow: 0 3px 10px -2px rgba(140, 109, 63, 0.12);
+            color: #8C6D3F;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        .table-circle-reserve:hover {
+            transform: translate(-50%, -50%) scale(1.08);
+            background: rgba(255, 255, 255, 0.95);
+            border-color: #8C6D3F;
+            box-shadow: 0 6px 16px rgba(200, 174, 130, 0.28);
+        }
+
+        /* 雙向聯動與搜尋高亮樣式 */
+        .highlight-circle {
+            transform: translate(-50%, -50%) scale(1.1) !important;
+            border-color: #8C6D3F !important;
+            box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px #C8AE82, 0 12px 24px rgba(140, 109, 63, 0.36) !important;
+            z-index: 30;
+        }
+
+        @keyframes floralPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px rgba(200, 174, 130, 0.95), 0 0 24px rgba(200, 174, 130, 0.65);
+            }
+            50% {
+                box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 10px rgba(140, 109, 63, 0.88), 0 0 34px rgba(200, 174, 130, 0.92);
+            }
+        }
+        .search-hit-circle {
+            animation: floralPulse 1.5s infinite;
+            transform: translate(-50%, -50%) scale(1.1) !important;
+            border-color: #8C6D3F !important;
+            z-index: 35;
+        }
+
+        .highlight-column {
+            background: rgba(255, 255, 255, 0.98) !important;
+            border-color: #8C6D3F !important;
+            box-shadow: 0 8px 20px rgba(140, 109, 63, 0.18);
+        }
+
+        .guest-search-hit {
+            background: linear-gradient(90deg, #E7D2AE, #D5B884);
+            color: #2B241E !important;
+            font-weight: 700;
+            border-radius: 4px;
+            padding: 0 5px;
+            box-shadow: 0 2px 8px rgba(140, 109, 63, 0.28);
+        }
+
+        /* 場地柱子標記 */
+        .hall-pillar {
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 35% 35%, #9B6753, #7A4B3A);
+            border: 2px solid #EFE4D2;
+            box-shadow: 0 2px 6px rgba(56, 49, 43, 0.25);
+        }
+
+        /* 自訂優雅捲軸 */
+        ::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EFEAE1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4C1A3;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B99D72;
+        }
+
+        /* 純淨海報模式 */
+        body.pure-mode #toolbar {
+            display: none !important;
+        }
+        body.pure-mode #poster-wrapper {
+            padding-top: 16px;
+            padding-bottom: 16px;
+        }
+
+        /* 賓客手機掃碼查位模式（GitHub Pages 發布後自動啟用） */
+        body.guest-mode {
+            background:
+                radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255, 255, 255, 0.96) 0%, rgba(252, 251, 248, 0) 70%),
+                linear-gradient(175deg, #FCFBF8 0%, #F7F2E8 55%, #F1E9DC 100%);
+        }
+        body.guest-mode #toolbar,
+        body.guest-mode #poster-wrapper,
+        body.guest-mode #exit-pure-btn {
+            display: none !important;
+        }
+        body.guest-mode #guest-lookup-app {
+            display: flex !important;
+        }
+
+        /* 行動版平面圖目標圓桌呼吸光暈動畫 */
+        @keyframes svgTablePulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.92;
+            }
+            50% {
+                transform: scale(1.22);
+                opacity: 0.25;
+            }
+        }
+        .svg-pulse-ring {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: svgTablePulse 1.5s ease-in-out infinite;
+        }
+
+        /* 列印 / PDF 樣式 */
+        @media print {
+            @page {
+                size: landscape;
+                margin: 0;
+            }
+            body {
+                background: #FCFBF8 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            #toolbar, #exit-pure-btn, #toast-container, .modal-overlay {
+                display: none !important;
+            }
+            #poster-wrapper {
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+            #poster-canvas {
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.bottom-\[8px\]{bottom:8px}.left-1\/2{left:50%}.left-3{left:0.75rem}.left-3\.5{left:0.875rem}.left-\[108px\]{left:108px}.left-\[1320px\]{left:1320px}.left-\[18px\]{left:18px}.left-\[26\.8\%\]{left:26.8%}.left-\[27\.8\%\]{left:27.8%}.left-\[480px\]{left:480px}.left-\[52\.8\%\]{left:52.8%}.left-\[77\.8\%\]{left:77.8%}.right-2\.5{right:0.625rem}.right-3{right:0.75rem}.right-5{right:1.25rem}.top-0{top:0px}.top-2{top:0.5rem}.top-2\.5{top:0.625rem}.top-3{top:0.75rem}.top-3\.5{top:0.875rem}.top-5{top:1.25rem}.top-\[126px\]{top:126px}.top-\[18px\]{top:18px}.top-\[216px\]{top:216px}.top-\[39\.2\%\]{top:39.2%}.top-\[504px\]{top:504px}.top-\[54\%\]{top:54%}.top-\[71\.5\%\]{top:71.5%}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2\.5{margin-top:0.625rem;margin-bottom:0.625rem}.my-auto{margin-top:auto;margin-bottom:auto}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-7{margin-bottom:1.75rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-5{margin-top:1.25rem}.mb-1{margin-bottom:0.25rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-4{height:1rem}.h-44{height:11rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-\[108px\]{height:108px}.h-\[172px\]{height:172px}.h-\[1px\]{height:1px}.h-\[288px\]{height:288px}.h-\[51px\]{height:51px}.h-\[58px\]{height:58px}.h-\[700px\]{height:700px}.h-\[90px\]{height:90px}.h-full{height:100%}.h-\[100px\]{height:100px}.h-\[120px\]{height:120px}.h-auto{height:auto}.max-h-\[80vh\]{max-height:80vh}.min-h-screen{min-height:100vh}.min-h-\[150px\]{min-height:150px}.min-h-\[340px\]{min-height:340px}.min-h-\[34px\]{min-height:34px}.w-1\.5{width:0.375rem}.w-12{width:3rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-56{width:14rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[148px\]{width:148px}.w-\[155px\]{width:155px}.w-\[160px\]{width:160px}.w-\[1660px\]{width:1660px}.w-\[172px\]{width:172px}.w-\[54\.5\%\]{width:54.5%}.w-\[70px\]{width:70px}.w-\[90px\]{width:90px}.w-full{width:100%}.w-\[100px\]{width:100px}.w-\[120px\]{width:120px}.min-w-\[110px\]{min-width:110px}.min-w-\[1620px\]{min-width:1620px}.min-w-\[210px\]{min-width:210px}.max-w-2xl{max-width:42rem}.max-w-\[1680px\]{max-width:1680px}.max-w-\[1700px\]{max-width:1700px}.max-w-\[290px\]{max-width:290px}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-2{--tw-translate-y:0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-45{--tw-rotate:45deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-x-\[-1\]{--tw-scale-x:-1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.list-none{list-style-type:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.grid-cols-9{grid-template-columns:repeat(9, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-8{gap:2rem}.gap-x-6{column-gap:1.5rem}.gap-y-2\.5{row-gap:0.625rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-\[1\.5px\]{border-width:1.5px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#3D5245\]{--tw-border-opacity:1;border-color:rgb(61 82 69 / var(--tw-border-opacity, 1))}.border-\[\#C8AE82\]{--tw-border-opacity:1;border-color:rgb(200 174 130 / var(--tw-border-opacity, 1))}.border-\[\#C8AE82\]\/80{border-color:rgb(200 174 130 / 0.8)}.border-\[\#C8AE82\]\/85{border-color:rgb(200 174 130 / 0.85)}.border-\[\#DEC9A4\]{--tw-border-opacity:1;border-color:rgb(222 201 164 / var(--tw-border-opacity, 1))}.border-\[\#DEC9A4\]\/60{border-color:rgb(222 201 164 / 0.6)}.border-\[\#DEC9A4\]\/70{border-color:rgb(222 201 164 / 0.7)}.border-\[\#DEC9A4\]\/75{border-color:rgb(222 201 164 / 0.75)}.border-\[\#DEC9A4\]\/80{border-color:rgb(222 201 164 / 0.8)}.border-\[\#EFE6D7\]{--tw-border-opacity:1;border-color:rgb(239 230 215 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-white\/30{border-color:rgb(255 255 255 / 0.3)}.border-\[\#DEC9A4\]\/90{border-color:rgb(222 201 164 / 0.9)}.border-\[\#E6D7BE\]{--tw-border-opacity:1;border-color:rgb(230 215 190 / var(--tw-border-opacity, 1))}.bg-\[\#2C2620\]\/55{background-color:rgb(44 38 32 / 0.55)}.bg-\[\#2C2620\]\/60{background-color:rgb(44 38 32 / 0.6)}.bg-\[\#3D5245\]{--tw-bg-opacity:1;background-color:rgb(61 82 69 / var(--tw-bg-opacity, 1))}.bg-\[\#C8AE82\]{--tw-bg-opacity:1;background-color:rgb(200 174 130 / var(--tw-bg-opacity, 1))}.bg-\[\#C8AE82\]\/70{background-color:rgb(200 174 130 / 0.7)}.bg-\[\#C8AE82\]\/75{background-color:rgb(200 174 130 / 0.75)}.bg-\[\#C8AE82\]\/80{background-color:rgb(200 174 130 / 0.8)}.bg-\[\#EFE5D2\]{--tw-bg-opacity:1;background-color:rgb(239 229 210 / var(--tw-bg-opacity, 1))}.bg-\[\#F4EEE3\]{--tw-bg-opacity:1;background-color:rgb(244 238 227 / var(--tw-bg-opacity, 1))}.bg-\[\#F5EFE4\]{--tw-bg-opacity:1;background-color:rgb(245 239 228 / var(--tw-bg-opacity, 1))}.bg-\[\#FAF6EE\]{--tw-bg-opacity:1;background-color:rgb(250 246 238 / var(--tw-bg-opacity, 1))}.bg-\[\#FCFBF8\]{--tw-bg-opacity:1;background-color:rgb(252 251 248 / var(--tw-bg-opacity, 1))}.bg-\[\#FCFBF8\]\/95{background-color:rgb(252 251 248 / 0.95)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/70{background-color:rgb(255 255 255 / 0.7)}.bg-white\/75{background-color:rgb(255 255 255 / 0.75)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-white\/85{background-color:rgb(255 255 255 / 0.85)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-white\/45{background-color:rgb(255 255 255 / 0.45)}.bg-rose-50\/80{background-color:rgb(255 241 242 / 0.8)}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-\[\#3D5245\]{--tw-gradient-from:#3D5245 var(--tw-gradient-from-position);--tw-gradient-to:rgb(61 82 69 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#C8AE82\]{--tw-gradient-from:#C8AE82 var(--tw-gradient-from-position);--tw-gradient-to:rgb(200 174 130 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#F7EFE1\]{--tw-gradient-from:#F7EFE1 var(--tw-gradient-from-position);--tw-gradient-to:rgb(247 239 225 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#FCFBF8\]{--tw-gradient-from:#FCFBF8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(252 251 248 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-transparent{--tw-gradient-from:transparent var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 0 0 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-white{--tw-gradient-from:#fff var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 255 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#DEC9A4\]{--tw-gradient-to:rgb(222 201 164 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #DEC9A4 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#FCFBF8\]{--tw-gradient-to:rgb(252 251 248 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #FCFBF8 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#4E6757\]{--tw-gradient-to:#4E6757 var(--tw-gradient-to-position)}.to-\[\#B09261\]{--tw-gradient-to:#B09261 var(--tw-gradient-to-position)}.to-\[\#DEC9A4\]{--tw-gradient-to:#DEC9A4 var(--tw-gradient-to-position)}.to-\[\#F4EEE3\]{--tw-gradient-to:#F4EEE3 var(--tw-gradient-to-position)}.to-\[\#F7F1E6\]\/70{--tw-gradient-to:rgb(247 241 230 / 0.7) var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-9{padding-top:2.25rem;padding-bottom:2.25rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.pb-5{padding-bottom:1.25rem}.pl-10{padding-left:2.5rem}.pl-9{padding-left:2.25rem}.pr-8{padding-right:2rem}.pr-9{padding-right:2.25rem}.pt-1{padding-top:0.25rem}.pt-7{padding-top:1.75rem}.pb-2{padding-bottom:0.5rem}.pb-3{padding-bottom:0.75rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[15px\]{font-size:15px}.text-\[17px\]{font-size:17px}.text-\[21px\]{font-size:21px}.text-\[24px\]{font-size:24px}.text-\[34px\]{font-size:34px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[16px\]{font-size:16px}.text-\[18px\]{font-size:18px}.text-\[19px\]{font-size:19px}.text-\[20px\]{font-size:20px}.text-\[23px\]{font-size:23px}.text-\[28px\]{font-size:28px}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-6{line-height:1.5rem}.leading-\[1\.35\]{line-height:1.35}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.leading-snug{line-height:1.375}.tracking-\[0\.14em\]{letter-spacing:0.14em}.tracking-\[0\.16em\]{letter-spacing:0.16em}.tracking-\[0\.22em\]{letter-spacing:0.22em}.tracking-\[0\.25em\]{letter-spacing:0.25em}.tracking-\[0\.28em\]{letter-spacing:0.28em}.tracking-\[0\.32em\]{letter-spacing:0.32em}.tracking-\[0\.38em\]{letter-spacing:0.38em}.tracking-\[0\.55em\]{letter-spacing:0.55em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.tracking-\[0\.04em\]{letter-spacing:0.04em}.tracking-\[0\.08em\]{letter-spacing:0.08em}.tracking-\[0\.15em\]{letter-spacing:0.15em}.text-\[\#38312B\]{--tw-text-opacity:1;color:rgb(56 49 43 / var(--tw-text-opacity, 1))}.text-\[\#3D5245\]{--tw-text-opacity:1;color:rgb(61 82 69 / var(--tw-text-opacity, 1))}.text-\[\#556B5B\]{--tw-text-opacity:1;color:rgb(85 107 91 / var(--tw-text-opacity, 1))}.text-\[\#5A5149\]{--tw-text-opacity:1;color:rgb(90 81 73 / var(--tw-text-opacity, 1))}.text-\[\#6F532C\]{--tw-text-opacity:1;color:rgb(111 83 44 / var(--tw-text-opacity, 1))}.text-\[\#7A6A58\]{--tw-text-opacity:1;color:rgb(122 106 88 / var(--tw-text-opacity, 1))}.text-\[\#8C6D3F\]{--tw-text-opacity:1;color:rgb(140 109 63 / var(--tw-text-opacity, 1))}.text-\[\#8C6D3F\]\/80{color:rgb(140 109 63 / 0.8)}.text-\[\#8C6D3F\]\/85{color:rgb(140 109 63 / 0.85)}.text-\[\#A89B8C\]{--tw-text-opacity:1;color:rgb(168 155 140 / var(--tw-text-opacity, 1))}.text-\[\#FCFBF8\]{--tw-text-opacity:1;color:rgb(252 251 248 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-\[\#6B5E52\]{--tw-text-opacity:1;color:rgb(107 94 82 / var(--tw-text-opacity, 1))}.text-rose-700\/90{color:rgb(190 18 60 / 0.9)}.text-\[\#4B4138\]{--tw-text-opacity:1;color:rgb(75 65 56 / var(--tw-text-opacity, 1))}.placeholder-\[\#A89B8C\]::placeholder{--tw-placeholder-opacity:1;color:rgb(168 155 140 / var(--tw-placeholder-opacity, 1))}.opacity-80{opacity:0.8}.opacity-85{opacity:0.85}.opacity-90{opacity:0.9}.opacity-0{opacity:0}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-\[\#8C6D3F\]:hover{--tw-border-opacity:1;border-color:rgb(140 109 63 / var(--tw-border-opacity, 1))}.hover\:border-\[\#3D5245\]:hover{--tw-border-opacity:1;border-color:rgb(61 82 69 / var(--tw-border-opacity, 1))}.hover\:bg-\[\#2F4036\]:hover{--tw-bg-opacity:1;background-color:rgb(47 64 54 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#ECE2D0\]:hover{--tw-bg-opacity:1;background-color:rgb(236 226 208 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#EFEAE1\]:hover{--tw-bg-opacity:1;background-color:rgb(239 234 225 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#F4ECE0\]:hover{--tw-bg-opacity:1;background-color:rgb(244 236 224 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#F7F2E8\]:hover{--tw-bg-opacity:1;background-color:rgb(247 242 232 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100\/70:hover{background-color:rgb(255 228 230 / 0.7)}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/25:hover{background-color:rgb(255 255 255 / 0.25)}.hover\:bg-white\/80:hover{background-color:rgb(255 255 255 / 0.8)}.hover\:from-\[\#2F4036\]:hover{--tw-gradient-from:#2F4036 var(--tw-gradient-from-position);--tw-gradient-to:rgb(47 64 54 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-\[\#B99D70\]:hover{--tw-gradient-from:#B99D70 var(--tw-gradient-from-position);--tw-gradient-to:rgb(185 157 112 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-\[\#3D5245\]:hover{--tw-gradient-to:#3D5245 var(--tw-gradient-to-position)}.hover\:to-\[\#9A7D4E\]:hover{--tw-gradient-to:#9A7D4E var(--tw-gradient-to-position)}.hover\:text-\[\#38312B\]:hover{--tw-text-opacity:1;color:rgb(56 49 43 / var(--tw-text-opacity, 1))}.focus\:border-\[\#8C6D3F\]:focus{--tw-border-opacity:1;border-color:rgb(140 109 63 / var(--tw-border-opacity, 1))}.focus\:bg-white\/75:focus{background-color:rgb(255 255 255 / 0.75)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group[open] .group-open\:rotate-180{--tw-rotate:180deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:p-4{padding:1rem}.sm\:p-7{padding:1.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1536px){.\32xl\:justify-center{justify-content:center}}</style></head>
+<body class="min-h-screen flex flex-col guest-mode">
+
+    <!-- ================= 頂部互動工具列（象牙白 / 香檳金 / 鼠尾草綠） ================= -->
+    <header id="toolbar" class="sticky top-0 z-40 bg-[#FCFBF8]/95 backdrop-blur-md border-b border-[#DEC9A4]/70 px-4 py-3 shadow-sm">
+        <div class="max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- 品牌標題與自動存檔狀態 -->
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#F7EFE1] to-[#DEC9A4] border border-[#C8AE82] flex items-center justify-center text-[#3D5245] font-display-en font-bold text-lg shadow-sm">
+                    H
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-bold text-[#3D5245] tracking-wider leading-tight">
+                        涵花庭會館 · 婚禮座位圖
+                    </h1>
+                    <div class="flex flex-wrap items-center gap-2 mt-0.5">
+                        <p id="stats-summary" class="text-xs text-[#8C6D3F] font-medium">共 23 桌 · 已填入 9 桌名單（94 位）</p>
+                        <span id="autosave-status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#F5EFE4] text-[#3D5245] border border-[#DEC9A4]/80">
+                            <span id="autosave-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                            <span id="autosave-text">已自動存檔 15:08:13</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 搜尋賓客輸入框 -->
+            <div class="flex items-center gap-2 flex-1 max-w-xs min-w-[210px]">
+                <div class="relative w-full">
+                    <input type="text" id="search-input" placeholder="搜尋賓客姓名或桌名（例：黃品濬）..." class="w-full bg-white border border-[#DEC9A4] focus:border-[#8C6D3F] text-sm text-[#38312B] placeholder-[#A89B8C] rounded-xl pl-9 pr-8 py-2 outline-none transition shadow-inner">
+                    <svg class="w-4 h-4 text-[#8C6D3F] absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"></path>
+                    </svg>
+                    <button id="clear-search-btn" class="hidden absolute right-2.5 top-2 text-[#8C6D3F] hover:text-[#38312B] text-sm font-bold px-1" title="清除搜尋">✕</button>
+                </div>
+                <span id="search-count" class="text-xs font-bold whitespace-nowrap hidden"></span>
+            </div>
+
+            <!-- 功能按鈕群組 -->
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Excel 批次貼上 -->
+                <button id="open-paste-btn" class="px-3 py-2 rounded-xl text-xs font-medium bg-[#3D5245] hover:bg-[#2F4036] text-[#FCFBF8] border border-[#3D5245] transition flex items-center gap-1.5 shadow-sm">
+                    <span>📋</span>
+                    <span>Excel 批次貼上</span>
+                </button>
+
+                <!-- 純淨海報模式 -->
+                <button id="pure-mode-btn" class="px-3 py-2 rounded-xl text-xs font-medium bg-white hover:bg-[#F7F2E8] text-[#38312B] border border-[#DEC9A4] transition flex items-center gap-1.5 shadow-sm">
+                    <span>🖼️</span>
+                    <span>純淨海報模式</span>
+                </button>
+
+                <!-- 預覽賓客手機查位模式 -->
+                <button id="preview-guest-btn" class="px-3 py-2 rounded-xl text-xs font-medium bg-[#F5EFE4] hover:bg-[#ECE2D0] text-[#3D5245] border border-[#C8AE82] transition flex items-center gap-1.5 shadow-sm" title="模擬賓客掃描 QR Code 後在手機上查詢座位的畫面">
+                    <span>📱</span>
+                    <span>預覽賓客查位</span>
+                </button>
+
+                <!-- QR Code 與 GitHub 發布工具 -->
+                <button id="open-qr-modal-btn" class="px-3 py-2 rounded-xl text-xs font-bold bg-[#3D5245] hover:bg-[#2F4036] text-[#FCFBF8] border border-[#3D5245] transition flex items-center gap-1.5 shadow-sm" title="匯出 GitHub Pages 專用的 index.html 並產生掃碼 QR Code 圖卡">
+                    <span>🔗</span>
+                    <span>QR Code / 發布</span>
+                </button>
+
+                <!-- 匯出高解析 PNG -->
+                <button id="export-png-btn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#C8AE82] to-[#B09261] hover:from-[#B99D70] hover:to-[#9A7D4E] text-white shadow-sm transition flex items-center gap-1.5">
+                    <span>⬇️</span>
+                    <span>匯出投影 PNG</span>
+                </button>
+
+                <!-- 列印 / PDF -->
+                <button id="print-btn" class="px-3 py-2 rounded-xl text-xs font-medium bg-white hover:bg-[#F7F2E8] text-[#38312B] border border-[#DEC9A4] transition flex items-center gap-1.5 shadow-sm">
+                    <span>🖨️</span>
+                    <span>列印 / PDF</span>
+                </button>
+
+                <!-- 匯出 / 匯入 JSON 備份檔 -->
+                <button id="export-backup-btn" class="px-3 py-2 rounded-xl text-xs font-medium bg-white hover:bg-[#F7F2E8] text-[#3D5245] border border-[#DEC9A4] transition flex items-center gap-1.5 shadow-sm" title="下載座位名單備份檔（.json）">
+                    <span>💾</span>
+                    <span>匯出備份</span>
+                </button>
+                <button id="import-backup-btn" class="px-3 py-2 rounded-xl text-xs font-medium bg-white hover:bg-[#F7F2E8] text-[#3D5245] border border-[#DEC9A4] transition flex items-center gap-1.5 shadow-sm" title="從備份檔（.json）還原名單">
+                    <span>📂</span>
+                    <span>匯入備份</span>
+                </button>
+                <input type="file" id="import-backup-input" accept=".json,application/json" class="hidden">
+
+                <!-- 重設初始名單 -->
+                <button id="reset-btn" class="px-3 py-2 rounded-xl text-xs font-medium bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 transition" title="重設為最新報名表初始名單">
+                    ↺ 重設
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 純淨海報模式退出浮動按鈕 -->
+    <button id="exit-pure-btn" class="fixed top-5 right-5 z-50 px-4 py-2 rounded-full bg-white/95 hover:bg-[#F7F2E8] text-[#3D5245] border border-[#C8AE82] shadow-lg text-xs font-bold backdrop-blur-md transition hidden">
+        ✕ 退出海報模式
+    </button>
+
+    <!-- ================= 主海報畫布容器 ================= -->
+    <main id="poster-wrapper" class="flex-1 w-full overflow-x-auto px-3 sm:px-6 py-5 flex justify-start 2xl:justify-center items-start">
+        <!-- 主海報畫布（寬度 1660px，上方為完整橫式場地平面圖，下方為放大字體名單總覽） -->
+        <div id="poster-canvas" class="hans-poster rounded-2xl w-[1660px] min-w-[1620px] max-w-[1700px] px-10 py-9 select-none">
+            <!-- 宴會廳底紋與歐式雙線金框 -->
+            <div class="ballroom-pattern"></div>
+            <div class="neoclassical-frame-outer rounded-xl"></div>
+            <div class="neoclassical-frame-inner rounded-lg"></div>
+
+            <!-- 左上角：純白玫瑰與鼠尾草綠尤加利葉水彩線條 SVG -->
+            <svg class="absolute top-3 left-3 w-56 h-44 pointer-events-none z-10 opacity-90" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12 C 45 28, 72 62, 95 108" stroke="#7A8E7E" stroke-width="1.3" stroke-linecap="round"></path>
+                <path d="M18 14 C 65 18, 118 26, 168 42" stroke="#556B5B" stroke-width="1.2" stroke-linecap="round"></path>
+                <ellipse cx="48" cy="36" rx="11" ry="6" transform="rotate(-25 48 36)" fill="#9EB0A2" fill-opacity="0.55" stroke="#556B5B" stroke-width="0.8"></ellipse>
+                <ellipse cx="72" cy="56" rx="10" ry="5.5" transform="rotate(35 72 56)" fill="#7A8E7E" fill-opacity="0.45" stroke="#556B5B" stroke-width="0.8"></ellipse>
+                <ellipse cx="86" cy="84" rx="9" ry="5" transform="rotate(-15 86 84)" fill="#9EB0A2" fill-opacity="0.5" stroke="#556B5B" stroke-width="0.8"></ellipse>
+                <ellipse cx="102" cy="24" rx="12" ry="6" transform="rotate(12 102 24)" fill="#7A8E7E" fill-opacity="0.45" stroke="#556B5B" stroke-width="0.8"></ellipse>
+                <ellipse cx="136" cy="34" rx="10" ry="5" transform="rotate(-18 136 34)" fill="#9EB0A2" fill-opacity="0.5" stroke="#556B5B" stroke-width="0.8"></ellipse>
+                <g transform="translate(34, 34)">
+                    <circle cx="0" cy="0" r="18" fill="#FFFFFF" fill-opacity="0.92" stroke="#DEC9A4" stroke-width="1"></circle>
+                    <path d="M-9 -4 C-6 -12, 8 -12, 10 -2 C11 7, -2 12, -8 6 C-12 2, -6 -6, 2 -4 C6 -3, 5 4, 0 4" stroke="#C8AE82" stroke-width="1" fill="none" stroke-linecap="round"></path>
+                </g>
+                <g transform="translate(66, 24) scale(0.75)">
+                    <circle cx="0" cy="0" r="16" fill="#FCFBF8" fill-opacity="0.95" stroke="#DEC9A4" stroke-width="1"></circle>
+                    <path d="M-7 -3 C-4 -10, 7 -9, 8 -1 C9 6, -1 9, -6 4" stroke="#C8AE82" stroke-width="1" fill="none" stroke-linecap="round"></path>
+                </g>
+                <circle cx="155" cy="22" r="2" fill="#C8AE82" opacity="0.7"></circle>
+                <circle cx="112" cy="52" r="1.5" fill="#C8AE82" opacity="0.6"></circle>
+            </svg>
+
+            <!-- 右上角：對稱白花與尤加利葉 SVG -->
+            <svg class="absolute top-3 right-3 w-56 h-44 pointer-events-none z-10 opacity-90 scale-x-[-1]" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12 C 45 28, 72 62, 95 108" stroke="#7A8E7E" stroke-width="1.3" stroke-linecap="round"></path>
+                <path d="M18 14 C 65 18, 118 26, 168 42" stroke="#556B5B" stroke-width="1.2" stroke-linecap="round"></path>
+                <ellipse cx="48" cy="36" rx="11" ry="6" transform="rotate(-25 48 36)" fill="#9EB0A2" fill-opacity="0.55" stroke="#556B5B" stroke-width="0.8"></ellipse>
+                <ellipse cx="72" cy="56" rx="10" ry="5.5" transform="rotate(35 72 56)" fill="#7A8E7E" fill-opacity="0.45" stroke="#556B5B" stroke-width="0.8"></ellipse>
+                <ellipse cx="102" cy="24" rx="12" ry="6" transform="rotate(12 102 24)" fill="#7A8E7E" fill-opacity="0.45" stroke="#556B5B" stroke-width="0.8"></ellipse>
+                <ellipse cx="136" cy="34" rx="10" ry="5" transform="rotate(-18 136 34)" fill="#9EB0A2" fill-opacity="0.5" stroke="#556B5B" stroke-width="0.8"></ellipse>
+                <g transform="translate(34, 34)">
+                    <circle cx="0" cy="0" r="18" fill="#FFFFFF" fill-opacity="0.92" stroke="#DEC9A4" stroke-width="1"></circle>
+                    <path d="M-9 -4 C-6 -12, 8 -12, 10 -2 C11 7, -2 12, -8 6 C-12 2, -6 -6, 2 -4" stroke="#C8AE82" stroke-width="1" fill="none" stroke-linecap="round"></path>
+                </g>
+                <g transform="translate(66, 24) scale(0.75)">
+                    <circle cx="0" cy="0" r="16" fill="#FCFBF8" fill-opacity="0.95" stroke="#DEC9A4" stroke-width="1"></circle>
+                    <path d="M-7 -3 C-4 -10, 7 -9, 8 -1 C9 6, -1 9, -6 4" stroke="#C8AE82" stroke-width="1" fill="none" stroke-linecap="round"></path>
+                </g>
+                <circle cx="155" cy="22" r="2" fill="#C8AE82" opacity="0.7"></circle>
+            </svg>
+
+            <!-- 海報頂部精緻標題列（點擊標題可直接微調新人姓名） -->
+            <div class="relative z-10 flex flex-col items-center justify-center mb-6 pt-1">
+                <div class="flex items-center gap-3 text-xs tracking-[0.38em] text-[#8C6D3F] uppercase font-display-en font-semibold">
+                    <span class="w-12 h-[1px] bg-[#C8AE82]/75"></span>
+                    <span>HAN'S GARDEN · 涵花庭會館</span>
+                    <span class="w-12 h-[1px] bg-[#C8AE82]/75"></span>
+                </div>
+                <h2 id="poster-main-title" contenteditable="true" spellcheck="false" title="點擊可直接編輯海報標題" class="mt-1.5 text-3xl font-bold tracking-[0.22em] text-[#3D5245] outline-none focus:bg-white/75 rounded px-4 transition">品濬 &amp; 郁茜 · 婚禮座位圖</h2>
+            </div>
+
+            <!-- ================= 上半部：涵花庭實際場地平面座位圖（1 主桌 + 上方 13 桌 + 下方 9 桌） ================= -->
+            <section class="relative z-10 w-full mb-7">
+                <div id="venue-floor-plan" class="relative w-full h-[700px] bg-white/75 rounded-2xl shadow-sm overflow-hidden">
+                    <!-- 宴會廳建築結構線條 SVG（依會館場地平面圖等比繪製） -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 1580 700" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 外牆主框（底部留出兩處入口缺口） -->
+                        <path d="M 18 18 H 1562 V 672 H 1468" stroke="#C8AE82" stroke-width="3.5" fill="none" stroke-linecap="square"></path>
+                        <path d="M 1320 672 H 635" stroke="#C8AE82" stroke-width="3.5" fill="none"></path>
+                        <path d="M 480 672 H 18 V 18" stroke="#C8AE82" stroke-width="3.5" fill="none" stroke-linecap="square"></path>
+
+                        <!-- 左側設施區隔線：男廁 / 女廁 / 舞台 / 音控台 & 服務桌 -->
+                        <line x1="178" y1="18" x2="178" y2="555" stroke="#C8AE82" stroke-width="2"></line>
+                        <line x1="18" y1="126" x2="178" y2="126" stroke="#C8AE82" stroke-width="1.8"></line>
+                        <line x1="18" y1="216" x2="178" y2="216" stroke="#C8AE82" stroke-width="1.8"></line>
+                        <line x1="18" y1="504" x2="178" y2="504" stroke="#C8AE82" stroke-width="1.8"></line>
+                        <line x1="18" y1="555" x2="178" y2="555" stroke="#C8AE82" stroke-width="1.8"></line>
+                        <line x1="108" y1="504" x2="108" y2="555" stroke="#C8AE82" stroke-width="1.6"></line>
+
+                        <!-- 舞台淡雅香檳底色 -->
+                        <rect x="19" y="217" width="158" height="286" fill="#F8F3E8" fill-opacity="0.72"></rect>
+                        <!-- 舞台右側上方小階梯 -->
+                        <g stroke="#C8AE82" stroke-width="1.5" fill="none">
+                            <rect x="178" y="218" width="32" height="36"></rect>
+                            <line x1="186" y1="218" x2="186" y2="254"></line>
+                            <line x1="194" y1="218" x2="194" y2="254"></line>
+                            <line x1="202" y1="218" x2="202" y2="254"></line>
+                        </g>
+
+                        <!-- 左上圓弧造型牆（雙線） -->
+                        <path d="M 178 206 Q 315 170 330 62" stroke="#C8AE82" stroke-width="1.8" fill="none"></path>
+                        <path d="M 178 214 Q 323 176 338 62" stroke="#DEC9A4" stroke-width="1.4" fill="none"></path>
+
+                        <!-- 上方兩個突出牆體區 -->
+                        <rect x="330" y="18" width="322" height="44" fill="#FCFBF8" stroke="#C8AE82" stroke-width="2"></rect>
+                        <rect x="975" y="18" width="352" height="44" fill="#FCFBF8" stroke="#C8AE82" stroke-width="2"></rect>
+
+                        <!-- 右側圓弧與階梯造型牆 -->
+                        <path d="M 1327 62 Q 1358 128 1434 134" stroke="#C8AE82" stroke-width="1.8" fill="none"></path>
+                        <path d="M 1327 70 Q 1353 136 1428 142" stroke="#DEC9A4" stroke-width="1.4" fill="none"></path>
+                        <polyline points="1434,134 1434,274 1460,274 1460,382 1562,382" stroke="#C8AE82" stroke-width="2" fill="none"></polyline>
+                    </svg>
+
+                    <!-- 左側空間文字標籤（男廁、女廁、舞台、音控台、服務桌） -->
+                    <div class="absolute left-[18px] top-[18px] w-[160px] h-[108px] flex flex-col items-center justify-center pointer-events-none z-10 text-[#8C6D3F]">
+                        <span class="text-[24px] font-bold tracking-[0.22em] leading-tight">男廁</span>
+                        <span class="text-[11px] font-display-en tracking-wider opacity-85 mt-0.5">Men's Restroom</span>
+                    </div>
+
+                    <div class="absolute left-[18px] top-[126px] w-[160px] h-[90px] flex flex-col items-center justify-center pointer-events-none z-10 text-[#8C6D3F]">
+                        <span class="text-[24px] font-bold tracking-[0.22em] leading-tight">女廁</span>
+                        <span class="text-[11px] font-display-en tracking-wider opacity-85 mt-0.5">Women's Restroom</span>
+                    </div>
+
+                    <div class="absolute left-[18px] top-[216px] w-[160px] h-[288px] flex items-center justify-center gap-3 pointer-events-none z-10 text-[#6F532C]">
+                        <div class="flex flex-col items-center justify-center text-sm font-display-en font-semibold tracking-widest leading-6 opacity-80">
+                            <span>S</span><span>T</span><span>A</span><span>G</span><span>E</span>
+                        </div>
+                        <div class="flex flex-col items-center justify-center text-[34px] font-bold leading-[1.35] tracking-widest text-[#3D5245]">
+                            <span>舞</span>
+                            <span>台</span>
+                        </div>
+                    </div>
+
+                    <div class="absolute left-[18px] top-[504px] w-[90px] h-[51px] flex flex-col items-center justify-center pointer-events-none z-10 text-[#8C6D3F]">
+                        <span class="text-[15px] font-bold tracking-wider leading-tight">音控台</span>
+                        <span class="text-[10px] font-display-en opacity-80">Audio Console</span>
+                    </div>
+
+                    <div class="absolute left-[108px] top-[504px] w-[70px] h-[51px] flex flex-col items-center justify-center pointer-events-none z-10 text-[#8C6D3F]">
+                        <span class="text-[15px] font-bold tracking-wider leading-tight">服務桌</span>
+                        <span class="text-[10px] font-display-en opacity-80">Service</span>
+                    </div>
+
+                    <!-- 底部兩處入口標籤 -->
+                    <div class="absolute left-[480px] bottom-[8px] w-[155px] flex flex-col items-center justify-center pointer-events-none z-10 text-[#8C6D3F]">
+                        <span class="text-[17px] font-bold tracking-[0.28em] leading-tight">入口</span>
+                        <span class="text-[12px] font-display-en tracking-widest opacity-85">Entrance</span>
+                    </div>
+                    <div class="absolute left-[1320px] bottom-[8px] w-[148px] flex flex-col items-center justify-center pointer-events-none z-10 text-[#8C6D3F]">
+                        <span class="text-[17px] font-bold tracking-[0.28em] leading-tight">入口</span>
+                        <span class="text-[12px] font-display-en tracking-widest opacity-85">Entrance</span>
+                    </div>
+
+                    <!-- 中央橫向星光走道 -->
+                    <div class="bridal-aisle-horizontal absolute left-[26.8%] top-[54%] -translate-y-1/2 w-[54.5%] h-[58px] rounded-full flex items-center justify-between px-10 pointer-events-none z-10">
+                        <span class="w-2.5 h-2.5 rounded-full bg-white border border-[#C8AE82]"></span>
+                        <span class="w-2 h-2 rounded-full bg-[#EFE5D2] border border-[#C8AE82]"></span>
+                        <span class="text-sm font-bold tracking-[0.55em] text-[#8C6D3F]/85">星光走道</span>
+                        <span class="w-2 h-2 rounded-full bg-[#EFE5D2] border border-[#C8AE82]"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-white border border-[#C8AE82]"></span>
+                    </div>
+
+                    <!-- 場地內 6 根柱子（對應會館實際柱位） -->
+                    <div class="hall-pillar absolute left-[27.8%] top-[39.2%] -translate-x-1/2 -translate-y-1/2 pointer-events-none z-10" title="場地柱位"></div>
+                    <div class="hall-pillar absolute left-[52.8%] top-[39.2%] -translate-x-1/2 -translate-y-1/2 pointer-events-none z-10" title="場地柱位"></div>
+                    <div class="hall-pillar absolute left-[77.8%] top-[39.2%] -translate-x-1/2 -translate-y-1/2 pointer-events-none z-10" title="場地柱位"></div>
+                    <div class="hall-pillar absolute left-[27.8%] top-[71.5%] -translate-x-1/2 -translate-y-1/2 pointer-events-none z-10" title="場地柱位"></div>
+                    <div class="hall-pillar absolute left-[52.8%] top-[71.5%] -translate-x-1/2 -translate-y-1/2 pointer-events-none z-10" title="場地柱位"></div>
+                    <div class="hall-pillar absolute left-[77.8%] top-[71.5%] -translate-x-1/2 -translate-y-1/2 pointer-events-none z-10" title="場地柱位"></div>
+
+                    <!-- 所有 23 個單一圓桌（由 JS 精準定位渲染：主桌 + 上方 13 桌 + 下方 9 桌） -->
+                    <div id="floor-tables-layer" class="absolute inset-0 z-20"></div>
+                </div>
+            </section>
+
+            <!-- ================= 下半部：放大字體賓客名單總覽（不顯示人數與左右席次字樣） ================= -->
+            <section class="relative z-10 flex flex-col gap-5">
+
+                <!-- 1. 主桌名單橫幅（10 人） -->
+                <div id="col-MAIN" data-table-id="MAIN" class="bg-white/85 border-[1.5px] border-[#C8AE82]/85 rounded-2xl px-8 py-4 flex items-center gap-8 cursor-pointer transition hover:border-[#8C6D3F] hover:bg-white shadow-sm" title="點擊編輯主桌名單">
+                    <div class="shrink-0 flex items-center justify-center pr-8 border-r border-[#DEC9A4] min-w-[110px]">
+                        <span class="text-2xl font-bold text-[#3D5245] tracking-[0.25em]">主桌</span>
+                    </div>
+                    <div id="list-MAIN-guests" class="flex-1 grid grid-cols-5 gap-x-6 gap-y-2.5 text-[21px] font-semibold text-[#38312B]"></div>
+                </div>
+
+                <!-- 2. 下方 9 桌名單區（L1 ~ L9，9 欄大字體呈現） -->
+                <div id="list-lower-grid" class="grid grid-cols-9 gap-2.5"></div>
+
+                <!-- 優雅金色分隔線 -->
+                <div class="flex items-center justify-center gap-4 px-2 py-0.5">
+                    <div class="flex-1 h-[1px] bg-gradient-to-r from-transparent via-[#DEC9A4] to-transparent"></div>
+                    <span class="w-2 h-2 rotate-45 bg-[#C8AE82]/80"></span>
+                    <div class="flex-1 h-[1px] bg-gradient-to-r from-transparent via-[#DEC9A4] to-transparent"></div>
+                </div>
+
+                <!-- 3. 上方 13 桌名單區（R1 ~ R13，13 欄大字體呈現） -->
+                <div id="list-upper-grid" class="grid grid-cols-13 gap-2" style="grid-template-columns: repeat(13, minmax(0, 1fr));"></div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- ================= 賓客手機掃碼查位專屬介面（響應式設計，GitHub Pages 預設顯示） ================= -->
+    <section id="guest-lookup-app" class="hidden flex-1 w-full flex-col items-center px-4 py-6 sm:py-8">
+        <!-- 僅在編輯器預覽時顯示返回按鈕；匯出為 GitHub 正式版時自動隱藏 -->
+        <div id="guest-preview-banner" class="w-full max-w-2xl mb-4 bg-[#3D5245] text-[#FCFBF8] rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-md">
+            <span class="text-xs sm:text-sm font-medium">📱 目前為「賓客掃碼查位模式」預覽畫面</span>
+            <button id="exit-guest-preview-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold border border-white/30 transition">
+                ← 返回海報編輯模式
+            </button>
+        </div>
+
+        <div class="w-full max-w-2xl bg-[#FCFBF8]/95 border border-[#C8AE82]/80 rounded-3xl shadow-xl overflow-hidden relative">
+            <!-- 頂部典雅裝飾線與標題 -->
+            <div class="px-5 sm:px-8 pt-7 pb-5 text-center bg-gradient-to-b from-white via-[#FCFBF8] to-[#F7F1E6]/70 border-b border-[#DEC9A4]/60">
+                <div class="flex items-center justify-center gap-2.5 text-[11px] sm:text-xs tracking-[0.32em] text-[#8C6D3F] uppercase font-display-en font-semibold">
+                    <span class="w-8 h-[1px] bg-[#C8AE82]/75"></span>
+                    <span>HAN'S GARDEN · 涵花庭會館</span>
+                    <span class="w-8 h-[1px] bg-[#C8AE82]/75"></span>
+                </div>
+                <h1 id="guest-page-title" class="mt-2 text-2xl sm:text-3xl font-bold tracking-[0.16em] text-[#3D5245]">品濬 &amp; 郁茜 · 婚禮座位查詢</h1>
+                <p class="mt-1.5 text-xs sm:text-sm text-[#7A6A58]">
+                    歡迎蒞臨！請輸入您的姓名，立即顯示桌次與場地位置
+                </p>
+
+                <!-- 賓客全名輸入搜尋列（適合手機點擊操作） -->
+                <form id="guest-search-form" class="mt-5 flex items-center gap-2">
+                    <div class="relative flex-1">
+                        <input type="text" id="guest-search-input" autocomplete="off" placeholder="請輸入您的全名（例：黃品濬、謝慶宣）" class="w-full bg-white border-2 border-[#DEC9A4] focus:border-[#8C6D3F] rounded-2xl pl-10 pr-9 py-3 text-base text-[#38312B] placeholder-[#A89B8C] outline-none transition shadow-sm">
+                        <svg class="w-5 h-5 text-[#8C6D3F] absolute left-3.5 top-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"></path>
+                        </svg>
+                        <button type="button" id="guest-clear-btn" class="absolute right-2.5 top-2.5 w-7 h-7 rounded-full bg-[#F4EEE3] text-[#8C6D3F] hover:text-[#38312B] text-sm font-bold flex items-center justify-center" title="清除">✕</button>
+                    </div>
+                    <button type="submit" class="shrink-0 px-5 py-3 rounded-2xl bg-gradient-to-r from-[#3D5245] to-[#4E6757] hover:from-[#2F4036] hover:to-[#3D5245] text-white text-sm sm:text-base font-bold shadow-md transition">
+                        查詢
+                    </button>
+                </form>
+            </div>
+
+            <!-- 查詢結果顯示區 -->
+            <div class="p-5 sm:p-7 space-y-5">
+                <div id="guest-result-area" class="space-y-3"></div>
+
+                <!-- 互動式涵花庭平面位置圖（響應式 SVG，自動高亮賓客所在桌次） -->
+                <div class="bg-white rounded-2xl border border-[#DEC9A4]/80 p-3 sm:p-4 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 px-1">
+                        <h2 class="text-sm font-bold text-[#3D5245] tracking-wider flex items-center gap-1.5">
+                            <span>📍</span>
+                            <span>宴會廳桌次位置圖</span>
+                        </h2>
+                        <span id="guest-map-hint" class="text-[11px] text-[#8C6D3F]">點擊任意圓桌可查看該桌名單</span>
+                    </div>
+                    <div id="guest-map-container" class="w-full overflow-hidden rounded-xl bg-[#FCFBF8] border border-[#EFE6D7]"></div>
+                </div>
+
+                <!-- 展開瀏覽全部桌次（方便想找親友或確認桌次的賓客） -->
+                <details class="group bg-[#FAF6EE] rounded-2xl border border-[#DEC9A4]/75 overflow-hidden">
+                    <summary class="cursor-pointer px-4 py-3 text-sm font-bold text-[#3D5245] flex items-center justify-between list-none select-none hover:bg-[#F4ECE0] transition">
+                        <span>📋 查看全部桌次總覽</span>
+                        <span class="text-xs text-[#8C6D3F] group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div id="guest-all-tables-list" class="p-3 sm:p-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 border-t border-[#DEC9A4]/60 bg-white/70"></div>
+                </details>
+            </div>
+        </div>
+
+        <p class="mt-5 text-[11px] text-[#8C6D3F]/80 tracking-widest text-center">
+            HAN'S GARDEN · 涵花庭會館婚禮座位查詢系統
+        </p>
+    </section>
+
+    <!-- ================= 彈窗 1：編輯單一桌次 ================= -->
+    <div id="edit-modal" class="modal-overlay fixed inset-0 z-50 bg-[#2C2620]/55 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-[#FCFBF8] border border-[#C8AE82] rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 bg-[#F5EFE4] border-b border-[#DEC9A4] flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <h3 id="edit-modal-title" class="text-base font-bold text-[#3D5245] tracking-wide">編輯 「阿嬤」（R1）</h3>
+                    <span id="edit-autosave-hint" class="text-[11px] text-[#556B5B] bg-white/80 border border-[#DEC9A4] rounded-full px-2 py-0.5">已自動存檔 15:08:13</span>
+                </div>
+                <button id="close-edit-modal" class="text-[#8C6D3F] hover:text-[#38312B] text-lg font-bold px-1">✕</button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-[#8C6D3F] mb-1.5">團體名稱（顯示於圓桌與名單標題）</label>
+                    <input type="text" id="edit-table-name" class="w-full bg-white border border-[#DEC9A4] focus:border-[#8C6D3F] rounded-xl px-3.5 py-2.5 text-sm text-[#38312B] outline-none" placeholder="例如：男方親戚I、阿嬤、女方朋友...">
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-xs font-bold text-[#8C6D3F]">賓客名單（每行一位，每桌 10~11 人）</label>
+                        <span id="edit-guest-counter" class="text-xs text-[#556B5B] font-semibold">目前 10 位</span>
+                    </div>
+                    <textarea id="edit-table-guests" rows="11" class="w-full bg-white border border-[#DEC9A4] focus:border-[#8C6D3F] rounded-xl px-3.5 py-2.5 text-sm text-[#38312B] outline-none leading-relaxed" placeholder="請輸入賓客姓名，每行一位"></textarea>
+                </div>
+            </div>
+            <div class="px-5 py-3.5 bg-[#F5EFE4] border-t border-[#DEC9A4] flex items-center justify-between">
+                <button id="clear-table-btn" class="px-3 py-2 rounded-xl text-xs font-medium text-rose-700 hover:bg-rose-100/70 transition">
+                    清空名單
+                </button>
+                <div class="flex items-center gap-2">
+                    <button id="cancel-edit-btn" class="px-4 py-2 rounded-xl text-xs font-medium bg-white hover:bg-[#EFEAE1] text-[#38312B] border border-[#DEC9A4] transition">
+                        還原並關閉
+                    </button>
+                    <button id="save-edit-btn" class="px-5 py-2 rounded-xl text-xs font-bold bg-[#3D5245] hover:bg-[#2F4036] text-white shadow transition">
+                        完成編輯
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 彈窗 2：從 Excel / TSV 批次貼上（支援 3 欄與 2 欄格式） ================= -->
+    <div id="paste-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-[#2C2620]/55 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#FCFBF8] border border-[#C8AE82] rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 bg-[#F5EFE4] border-b border-[#DEC9A4] flex items-center justify-between">
+                <h3 class="text-base font-bold text-[#3D5245]">📋 Excel 批次貼上名單</h3>
+                <button id="close-paste-modal" class="text-[#8C6D3F] hover:text-[#38312B] text-lg font-bold px-1">✕</button>
+            </div>
+            <div class="p-5 space-y-4">
+                <p class="text-xs text-[#5A5149] leading-relaxed">
+                    支援直接貼上 Excel <strong>3 欄格式</strong>（<code>桌次</code>、<code>團體名稱</code>、<code>姓名</code>，例如 <code>R1	阿嬤	王小明</code>）或 <strong>2 欄格式</strong>（<code>桌次/團體名稱</code>、<code>姓名</code>）。系統會自動對應 <code>主桌</code>、<code>L1~L9</code>、<code>R1~R13</code> 並更新名單。
+                </p>
+                <textarea id="paste-textarea" rows="11" class="w-full bg-white border border-[#DEC9A4] focus:border-[#8C6D3F] rounded-xl px-3.5 py-2.5 text-xs text-[#38312B] outline-none font-mono leading-relaxed" placeholder="範例格式（3欄）：
+R1	阿嬤	林阿嬤
+R1	阿嬤	林伯伯
+L8	女方朋友	陳美玲"></textarea>
+            </div>
+            <div class="px-5 py-3.5 bg-[#F5EFE4] border-t border-[#DEC9A4] flex items-center justify-end gap-2">
+                <button id="cancel-paste-btn" class="px-4 py-2 rounded-xl text-xs font-medium bg-white hover:bg-[#EFEAE1] text-[#38312B] border border-[#DEC9A4] transition">
+                    取消
+                </button>
+                <button id="apply-paste-btn" class="px-5 py-2 rounded-xl text-xs font-bold bg-[#3D5245] hover:bg-[#2F4036] text-white shadow transition">
+                    匯入並更新座位圖
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 彈窗 3：確認重設初始名單 ================= -->
+    <div id="reset-modal" class="modal-overlay hidden fixed inset-0 z-50 bg-[#2C2620]/55 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#FCFBF8] border border-rose-200 rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden">
+            <div class="p-5">
+                <h3 class="text-base font-bold text-rose-800 mb-2">確定要重設為初始報名表嗎？</h3>
+                <p class="text-xs text-[#5A5149] leading-relaxed">
+                    這將會清除目前瀏覽器中的手動編輯紀錄，並恢復為最新的主桌（10人）、L1~L9 與 R1~R13 預設桌次名單。
+                </p>
+            </div>
+            <div class="px-5 py-3.5 bg-[#F5EFE4] border-t border-[#DEC9A4] flex items-center justify-end gap-2">
+                <button id="cancel-reset-btn" class="px-4 py-2 rounded-xl text-xs font-medium bg-white hover:bg-[#EFEAE1] text-[#38312B] border border-[#DEC9A4] transition">
+                    取消
+                </button>
+                <button id="confirm-reset-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white transition">
+                    確定重設
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 彈窗 4：GitHub Pages 發布與 QR Code 迎賓圖卡產生器 ================= -->
+    <div id="qr-modal" class="modal-overlay fixed inset-0 z-50 bg-[#2C2620]/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto hidden">
+        <div class="bg-[#FCFBF8] border border-[#C8AE82] rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden my-auto">
+            <div class="px-5 py-4 bg-[#F5EFE4] border-b border-[#DEC9A4] flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold text-[#3D5245] tracking-wide">🔗 GitHub 賓客查位網頁 ＆ QR Code 產生器</h3>
+                    <p class="text-[11px] text-[#8C6D3F] mt-0.5">名單補齊後一鍵打包上傳 GitHub Pages，現場讓賓客掃碼輸入全名查座位</p>
+                </div>
+                <button id="close-qr-modal" class="text-[#8C6D3F] hover:text-[#38312B] text-lg font-bold px-1">✕</button>
+            </div>
+
+            <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-5 items-start max-h-[80vh] overflow-y-auto">
+                <!-- 左側：兩步驟操作教學與網址設定 -->
+                <div class="space-y-4">
+                    <!-- 步驟 1：匯出已鎖定名單的賓客專用 index.html -->
+                    <div class="bg-white rounded-xl border border-[#DEC9A4] p-4 space-y-2.5 shadow-sm">
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-[#3D5245] text-white text-xs font-bold flex items-center justify-center">1</span>
+                            <h4 class="text-sm font-bold text-[#3D5245]">下載 GitHub 專用網頁檔</h4>
+                        </div>
+                        <p class="text-xs text-[#5A5149] leading-relaxed">
+                            系統會將你<strong>目前最新編好的全部桌次與姓名</strong>直接寫入檔案，並自動隱藏所有編輯按鈕，成為專供賓客手機查位的 <code>index.html</code>。
+                        </p>
+                        <button id="export-github-html-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[#3D5245] hover:bg-[#2F4036] text-white text-xs font-bold shadow transition flex items-center justify-center gap-1.5">
+                            <span>🚀</span>
+                            <span>下載賓客查位版 index.html</span>
+                        </button>
+                    </div>
+
+                    <!-- 步驟 2：上傳到 GitHub Pages 並輸入網址 -->
+                    <div class="bg-white rounded-xl border border-[#DEC9A4] p-4 space-y-2.5 shadow-sm">
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-[#C8AE82] text-white text-xs font-bold flex items-center justify-center">2</span>
+                            <h4 class="text-sm font-bold text-[#3D5245]">上傳 GitHub 並貼上網址</h4>
+                        </div>
+                        <ol class="text-[11px] text-[#5A5149] space-y-1 list-decimal list-inside leading-relaxed">
+                            <li>在 GitHub 建立新 Repository（例如 <code>wedding-seat</code>），上傳剛下載的 <code>index.html</code>。</li>
+                            <li>進入 <strong>Settings → Pages</strong>，Branch 選擇 <strong>main</strong> 後按 Save。</li>
+                            <li>約 1 分鐘後將產生的 <code>https://帳號.github.io/專案名/</code> 貼在下方產生 QR Code：</li>
+                        </ol>
+                        <input type="url" id="qr-url-input" placeholder="https://你的GitHub帳號.github.io/wedding-seat/" class="w-full bg-[#FCFBF8] border border-[#DEC9A4] focus:border-[#8C6D3F] rounded-xl px-3 py-2 text-xs text-[#38312B] outline-none font-mono">
+                        <button id="generate-qr-btn" type="button" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-[#C8AE82] to-[#B09261] hover:from-[#B99D70] hover:to-[#9A7D4E] text-white text-xs font-bold shadow-sm transition">
+                            ✨ 更新 QR Code 預覽
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 右側：涵花庭風格 QR Code 迎賓立牌圖卡預覽與下載 -->
+                <div class="flex flex-col items-center space-y-3">
+                    <div id="qr-card-preview" class="w-full max-w-[290px] bg-gradient-to-b from-[#FCFBF8] to-[#F4EEE3] border-2 border-[#C8AE82] rounded-2xl p-5 text-center shadow-md relative">
+                        <div class="border border-[#DEC9A4]/80 rounded-xl p-4 bg-white/85 flex flex-col items-center">
+                            <span class="text-[10px] tracking-[0.28em] text-[#8C6D3F] font-display-en font-semibold">HAN'S GARDEN · 涵花庭會館</span>
+                            <div id="qr-card-title" class="mt-1 text-base font-bold text-[#3D5245] tracking-[0.14em]">品濬 &amp; 郁茜 · 婚禮座位查詢</div>
+                            <div class="w-12 h-[1px] bg-[#C8AE82]/70 my-2.5"></div>
+
+                            <!-- QR Code 容器 -->
+                            <div id="qrcode-render-box" class="w-[172px] h-[172px] bg-white p-2 rounded-xl border border-[#DEC9A4]/80 flex items-center justify-center shadow-inner"></div>
+
+                            <p class="mt-3 text-xs font-bold text-[#3D5245] tracking-wider">掃描 QR Code 輸入全名</p>
+                            <p class="text-[11px] text-[#8C6D3F] mt-0.5">立即查詢您的專屬桌次位置</p>
+                        </div>
+                    </div>
+
+                    <div class="w-full max-w-[290px] flex gap-2">
+                        <button id="download-qr-card-btn" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-[#3D5245] hover:bg-[#2F4036] text-white text-xs font-bold shadow transition">
+                            ⬇️ 下載迎賓 QR 圖卡 (PNG)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 訊息提示容器 -->
+    <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 內嵌發布設定（匯出 GitHub 賓客專用 index.html 時會自動寫入最新名單與鎖定模式） -->
+    <script id="embedded-config">
+        window.__APP_CONFIG__ = {"guestOnly":true,"title":"品濬 & 郁茜 · 婚禮座位圖","seatingData":{"MAIN":{"id":"MAIN","name":"主桌","guests":["楊勝昌","陳鳳珠","黃昆田","林錦芬","黃品叡","黃品濬","阿嬤","蘇秀茹","蘇健隆","蘇郁茜"]},"L1":{"id":"L1","name":"男方親戚I","guests":["蔡明憲","詹慧玲","蔡蔓綺","黃泓鈞","黃泓鈺","楊琇婷","黃品鈞","黃品喬","黃豪宗","黃碧月","郭春敏"]},"L2":{"id":"L2","name":"男方親戚II","guests":["林錦雲","曾文源","曾瓊慧","曾信豪","曾瓊瑤1","曾瓊瑤2","曾瓊瑤3","曾信諺1","曾信諺2","楊元維"]},"L3":{"id":"L3","name":"原野風I","guests":["周耿文","黃月雲","顏弘洺1","顏弘洺2","顏妙蓁","張馳","許庭瑜","謝崇煥","謝學德","蔡環好"]},"L4":{"id":"L4","name":"原野風II","guests":["林永樹1","林永樹2","蔡天福1","蔡天福2","李程宗1","李程宗2","賴燕玉1","賴燕玉2","藍雅玲","李子紅"]},"L5":{"id":"L5","name":"原野風III","guests":["黃建昌1","黃建昌2","李宜靜1","李宜靜2","林素珍1","林素珍2","鄒慶德1","鄒慶德2","陳雅智","蕭聰興","陳鴻益"]},"L6":{"id":"L6","name":"男方朋友","guests":["謝慶宣","唐翊倫","呂威儒","莊凱翔","郭亮瑋","黃建彰","邱奕燊","張逸晨","劉承軒","高文哲","吳姿樺"]},"L7":{"id":"L7","name":"男方同事","guests":["黃彥智","李維政1","李維政2","陳政毅1","陳政毅2","陳政毅3","翁昇宏","柯旻伶","高詩涵","吳冠廷","林維萱"]},"L8":{"id":"L8","name":"女方朋友","guests":[]},"L9":{"id":"L9","name":"女方高中","guests":[]},"R1":{"id":"R1","name":"阿嬤","guests":["阿嬤1","阿嬤2","阿嬤3","阿嬤4","阿嬤5","阿嬤6","阿嬤7","阿嬤8","阿嬤9","阿嬤10"]},"R2":{"id":"R2","name":"叔公","guests":[]},"R3":{"id":"R3","name":"舅公","guests":[]},"R4":{"id":"R4","name":"大姨","guests":[]},"R5":{"id":"R5","name":"二姨","guests":[]},"R6":{"id":"R6","name":"大舅","guests":[]},"R7":{"id":"R7","name":"乾媽","guests":[]},"R8":{"id":"R8","name":"君","guests":[]},"R9":{"id":"R9","name":"阿輝","guests":[]},"R10":{"id":"R10","name":"黃叔叔","guests":[]},"R11":{"id":"R11","name":"阿哲","guests":[]},"R12":{"id":"R12","name":"阿良","guests":[]},"R13":{"id":"R13","name":"預備桌","guests":[]}}};
+    </script>
+
+    <script>
+        // ==========================================
+        // 1. 場地桌位座標與最新報名表預設資料（主桌 + L1~L9 + R1~R13 = 23 桌）
+        // ==========================================
+        const APP_CONFIG = window.__APP_CONFIG__ || { guestOnly: false, title: null, seatingData: null };
+        const IS_GUEST_ONLY = Boolean(APP_CONFIG.guestOnly);
+
+        const STORAGE_KEY = 'hans_garden_wedding_seating_v3';
+        const META_STORAGE_KEY = 'hans_garden_wedding_meta_v3';
+        const DEFAULT_TITLE = '品濬 & 郁茜 · 婚禮座位圖';
+
+        const LOWER_IDS = ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9'];
+        const UPPER_IDS = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13'];
+
+        // 依據涵花庭場地平面圖的精準百分比中心座標（由舞台側往右依序交錯排列）
+        const FLOOR_POSITIONS = {
+            // 最左側舞台前主桌
+            MAIN: { x: 18.8, y: 54.0 },
+
+            // 上方 R1~R13（由左至右依「中→上→下」循環排列，最右側為 R13 預備桌）
+            R1:  { x: 27.8, y: 27.8 },
+            R2:  { x: 34.0, y: 14.5 },
+            R3:  { x: 34.0, y: 41.2 },
+
+            R4:  { x: 40.3, y: 27.8 },
+            R5:  { x: 46.5, y: 14.5 },
+            R6:  { x: 46.5, y: 41.2 },
+
+            R7:  { x: 52.8, y: 27.8 },
+            R8:  { x: 59.0, y: 14.5 },
+            R9:  { x: 59.0, y: 41.2 },
+
+            R10: { x: 65.3, y: 27.8 },
+            R11: { x: 71.5, y: 14.5 },
+            R12: { x: 71.5, y: 41.2 },
+
+            R13: { x: 77.8, y: 27.8 },
+
+            // 下方 L1~L9（由左至右依「下→上」交錯排列）
+            L1:  { x: 27.8, y: 82.5 },
+            L2:  { x: 34.0, y: 67.2 },
+            L3:  { x: 40.3, y: 82.5 },
+            L4:  { x: 46.5, y: 67.2 },
+            L5:  { x: 52.8, y: 82.5 },
+            L6:  { x: 59.0, y: 67.2 },
+            L7:  { x: 65.3, y: 82.5 },
+            L8:  { x: 71.5, y: 67.2 },
+            L9:  { x: 77.8, y: 82.5 }
+        };
+
+        function getDefaultData() {
+            return {
+                MAIN: {
+                    id: 'MAIN',
+                    name: '主桌',
+                    guests: [
+                        '楊勝昌', '陳鳳珠', '黃昆田', '林錦芬', '黃品叡',
+                        '黃品濬', '阿嬤', '蘇秀茹', '蘇健隆', '蘇郁茜'
+                    ]
+                },
+                // 下方 L1 ~ L9
+                L1: {
+                    id: 'L1',
+                    name: '男方親戚I',
+                    guests: [
+                        '蔡明憲', '詹慧玲', '蔡蔓綺', '黃泓鈞', '黃泓鈺',
+                        '楊琇婷', '黃品鈞', '黃品喬', '黃豪宗', '黃碧月', '郭春敏'
+                    ]
+                },
+                L2: {
+                    id: 'L2',
+                    name: '男方親戚II',
+                    guests: [
+                        '林錦雲', '曾文源', '曾瓊慧', '曾信豪', '曾瓊瑤1',
+                        '曾瓊瑤2', '曾瓊瑤3', '曾信諺1', '曾信諺2', '楊元維'
+                    ]
+                },
+                L3: {
+                    id: 'L3',
+                    name: '原野風I',
+                    guests: [
+                        '周耿文', '黃月雲', '顏弘洺1', '顏弘洺2', '顏妙蓁',
+                        '張馳', '許庭瑜', '謝崇煥', '謝學德', '蔡環好'
+                    ]
+                },
+                L4: {
+                    id: 'L4',
+                    name: '原野風II',
+                    guests: [
+                        '林永樹1', '林永樹2', '蔡天福1', '蔡天福2', '李程宗1',
+                        '李程宗2', '賴燕玉1', '賴燕玉2', '藍雅玲', '李子紅'
+                    ]
+                },
+                L5: {
+                    id: 'L5',
+                    name: '原野風III',
+                    guests: [
+                        '黃建昌1', '黃建昌2', '李宜靜1', '李宜靜2', '林素珍1',
+                        '林素珍2', '鄒慶德1', '鄒慶德2', '陳雅智', '蕭聰興', '陳鴻益'
+                    ]
+                },
+                L6: {
+                    id: 'L6',
+                    name: '男方朋友',
+                    guests: [
+                        '謝慶宣', '唐翊倫', '呂威儒', '莊凱翔', '郭亮瑋',
+                        '黃建彰', '邱奕燊', '張逸晨', '劉承軒', '高文哲', '吳姿樺'
+                    ]
+                },
+                L7: {
+                    id: 'L7',
+                    name: '男方同事',
+                    guests: [
+                        '黃彥智', '李維政1', '李維政2', '陳政毅1', '陳政毅2',
+                        '陳政毅3', '翁昇宏', '柯旻伶', '高詩涵', '吳冠廷', '林維萱'
+                    ]
+                },
+                L8:  { id: 'L8',  name: '女方朋友', guests: [] },
+                L9:  { id: 'L9',  name: '女方高中', guests: [] },
+
+                // 上方 R1 ~ R13
+                R1:  { id: 'R1',  name: '阿嬤',   guests: [] },
+                R2:  { id: 'R2',  name: '叔公',   guests: [] },
+                R3:  { id: 'R3',  name: '舅公',   guests: [] },
+                R4:  { id: 'R4',  name: '大姨',   guests: [] },
+                R5:  { id: 'R5',  name: '二姨',   guests: [] },
+                R6:  { id: 'R6',  name: '大舅',   guests: [] },
+                R7:  { id: 'R7',  name: '乾媽',   guests: [] },
+                R8:  { id: 'R8',  name: '君',     guests: [] },
+                R9:  { id: 'R9',  name: '阿輝',   guests: [] },
+                R10: { id: 'R10', name: '黃叔叔', guests: [] },
+                R11: { id: 'R11', name: '阿哲',   guests: [] },
+                R12: { id: 'R12', name: '阿良',   guests: [] },
+                R13: { id: 'R13', name: '預備桌', guests: [] }
+            };
+        }
+
+        // ==========================================
+        // 2. 應用程式狀態與自動存檔核心
+        // ==========================================
+        let seatingData = loadData();
+        let searchQuery = '';
+        let currentEditTableId = null;
+        let editOriginalSnapshot = null;
+        let editAutoSaveTimer = null;
+        let titleAutoSaveTimer = null;
+        let savedQrUrl = '';
+        let activeGuestHighlightIds = [];
+
+        function formatTimeNow(dateObj = new Date()) {
+            return dateObj.toLocaleTimeString('zh-TW', {
+                hour12: false,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+
+        function updateAutosaveStatus(state, customText = '') {
+            const dot = document.getElementById('autosave-dot');
+            const text = document.getElementById('autosave-text');
+            if (!dot || !text) return;
+
+            if (state === 'saving') {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse';
+                text.textContent = customText || '自動存檔中...';
+            } else if (state === 'error') {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
+                text.textContent = customText || '暫存受限（請用匯出備份）';
+            } else {
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-600';
+                text.textContent = customText || `已自動存檔 ${formatTimeNow()}`;
+            }
+        }
+
+        function isValidV3Data(parsed) {
+            if (!parsed || typeof parsed !== 'object') return false;
+            const requiredIds = ['MAIN', ...LOWER_IDS, ...UPPER_IDS];
+            return requiredIds.every(id => parsed[id] && Array.isArray(parsed[id].guests));
+        }
+
+        function loadData() {
+            // 若為已發布的 GitHub 賓客查位版，優先直接讀取寫入檔案中的最新正式名單
+            if (IS_GUEST_ONLY && isValidV3Data(APP_CONFIG.seatingData)) {
+                return JSON.parse(JSON.stringify(APP_CONFIG.seatingData));
+            }
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (isValidV3Data(parsed)) {
+                        return parsed;
+                    }
+                }
+            } catch (e) {
+                console.warn('讀取 localStorage 失敗，使用預設資料', e);
+            }
+            return getDefaultData();
+        }
+
+        function loadMeta() {
+            const titleEl = document.getElementById('poster-main-title');
+            if (IS_GUEST_ONLY && APP_CONFIG.title && titleEl) {
+                titleEl.textContent = APP_CONFIG.title;
+                return;
+            }
+            try {
+                const raw = localStorage.getItem(META_STORAGE_KEY);
+                if (raw) {
+                    const meta = JSON.parse(raw);
+                    if (meta && typeof meta.title === 'string' && meta.title.trim() !== '' && titleEl) {
+                        titleEl.textContent = meta.title.trim();
+                    }
+                    if (meta && typeof meta.qrUrl === 'string') {
+                        savedQrUrl = meta.qrUrl.trim();
+                    }
+                    if (meta && meta.lastSaved) {
+                        const savedDate = new Date(meta.lastSaved);
+                        if (!isNaN(savedDate.getTime())) {
+                            updateAutosaveStatus('saved', `已自動存檔 ${formatTimeNow(savedDate)}`);
+                            return;
+                        }
+                    }
+                }
+            } catch (e) {
+                console.warn('讀取設定檔失敗', e);
+            }
+            updateAutosaveStatus('saved', '自動存檔已啟用');
+        }
+
+        function saveMeta(silentStatus = false) {
+            if (IS_GUEST_ONLY) return;
+            const titleEl = document.getElementById('poster-main-title');
+            const currentTitle = titleEl ? titleEl.textContent.trim() : DEFAULT_TITLE;
+            const payload = {
+                title: currentTitle || DEFAULT_TITLE,
+                qrUrl: savedQrUrl || '',
+                lastSaved: new Date().toISOString()
+            };
+            try {
+                localStorage.setItem(META_STORAGE_KEY, JSON.stringify(payload));
+                if (!silentStatus) {
+                    updateAutosaveStatus('saved');
+                }
+            } catch (e) {
+                console.warn('儲存設定失敗', e);
+                updateAutosaveStatus('error');
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(seatingData));
+                saveMeta(true);
+                updateAutosaveStatus('saved');
+            } catch (e) {
+                console.warn('儲存 localStorage 失敗', e);
+                updateAutosaveStatus('error');
+            }
+        }
+
+        // ==========================================
+        // 3. 輔助函式與提示訊息
+        // ==========================================
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getRealGuestCount(guests) {
+            if (!Array.isArray(guests)) return 0;
+            return guests.filter(g => {
+                const t = String(g || '').trim();
+                return t.length > 0 && t.toUpperCase() !== 'NA';
+            }).length;
+        }
+
+        function isReserveTable(table) {
+            if (!table) return true;
+            const name = (table.name || '').trim();
+            return name === '' || name.includes('預備');
+        }
+
+        function getEditModalLabel(table) {
+            if (!table) return '桌次';
+            if (table.id === 'MAIN') return '主桌';
+            const displayName = (table.name || '').trim();
+            return displayName ? `「${displayName}」（${table.id}）` : `${table.id} 桌`;
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const bgClass = type === 'error'
+                ? 'bg-rose-700 text-white border-rose-500'
+                : 'bg-[#3D5245] text-[#FCFBF8] border-[#C8AE82]';
+            toast.className = `px-4 py-2.5 rounded-full border shadow-xl text-xs font-medium tracking-wide transition-all duration-300 opacity-0 translate-y-2 ${bgClass}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('opacity-0', 'translate-y-2');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // ==========================================
+        // 4. 畫面渲染（場地單圓桌平面圖 + 放大字體賓客名單總覽）
+        // ==========================================
+        function setHoverPair(tableId, active) {
+            const circle = document.getElementById(`circle-${tableId}`);
+            const col = document.getElementById(`col-${tableId}`);
+            if (circle) circle.classList.toggle('highlight-circle', active);
+            if (col) col.classList.toggle('highlight-column', active);
+        }
+
+        // 依桌名字數自動選擇最大、最易讀的圓桌字體
+        function getCircleFontClass(name, isMain) {
+            if (isMain) return 'text-[28px] tracking-[0.15em]';
+            const len = name.length;
+            if (len <= 2) return 'text-[23px] tracking-[0.08em]';
+            if (len === 3) return 'text-[20px] tracking-[0.04em]';
+            if (len === 4) return 'text-[18px] leading-tight';
+            if (len <= 6) return 'text-[16px] leading-tight';
+            return 'text-[14px] leading-tight';
+        }
+
+        function renderFloorPlanTables() {
+            const layer = document.getElementById('floor-tables-layer');
+            if (!layer) return;
+            layer.innerHTML = '';
+
+            const q = searchQuery.trim().toLowerCase();
+            const allIds = ['MAIN', ...UPPER_IDS, ...LOWER_IDS];
+
+            allIds.forEach(tableId => {
+                const table = seatingData[tableId];
+                const pos = FLOOR_POSITIONS[tableId];
+                if (!table || !pos) return;
+
+                const isMain = tableId === 'MAIN';
+                const reserve = !isMain && isReserveTable(table);
+                const displayName = (table.name || '').trim();
+
+                const hasMatch = q.length > 0 && (
+                    displayName.toLowerCase().includes(q) ||
+                    table.guests.some(g => g.toLowerCase().includes(q))
+                );
+
+                const btn = document.createElement('button');
+                btn.id = `circle-${tableId}`;
+                btn.type = 'button';
+                btn.dataset.tableId = tableId;
+                btn.style.left = `${pos.x}%`;
+                btn.style.top = `${pos.y}%`;
+
+                const sizeClass = isMain ? 'w-[120px] h-[120px]' : 'w-[100px] h-[100px]';
+                const styleClass = isMain
+                    ? 'table-circle-main'
+                    : (reserve ? 'table-circle-reserve' : 'table-circle-filled');
+
+                btn.className = `absolute -translate-x-1/2 -translate-y-1/2 ${sizeClass} ${styleClass} ${hasMatch ? 'search-hit-circle' : ''} rounded-full flex items-center justify-center p-2 cursor-pointer focus:outline-none text-center`;
+                btn.title = `點擊編輯 ${getEditModalLabel(table)}`;
+
+                // 僅顯示放大後的團體名稱，不顯示人數與 L/R 編號
+                const textColor = isMain
+                    ? 'text-[#3D5245]'
+                    : (reserve ? 'text-[#8C6D3F]' : 'text-[#3D5245]');
+
+                btn.innerHTML = `<span class="${getCircleFontClass(displayName, isMain)} font-bold ${textColor} break-words">${escapeHtml(displayName || '＋')}</span>`;
+
+                btn.addEventListener('mouseenter', () => setHoverPair(tableId, true));
+                btn.addEventListener('mouseleave', () => setHoverPair(tableId, false));
+                btn.addEventListener('click', () => openEditModal(tableId));
+
+                layer.appendChild(btn);
+            });
+        }
+
+        function renderMainTableList() {
+            const main = seatingData.MAIN;
+            if (!main) return;
+            const q = searchQuery.trim().toLowerCase();
+            const listGuests = document.getElementById('list-MAIN-guests');
+            if (!listGuests) return;
+
+            listGuests.innerHTML = '';
+            main.guests.forEach(guest => {
+                const div = document.createElement('div');
+                const isNA = guest.trim().toUpperCase() === 'NA';
+                const isHit = q.length > 0 && !isNA && guest.toLowerCase().includes(q);
+                div.className = isNA
+                    ? 'text-center text-[#B8A99A] italic'
+                    : `text-center tracking-wider ${isHit ? 'guest-search-hit' : ''}`;
+                div.textContent = isNA ? '—' : guest;
+                listGuests.appendChild(div);
+            });
+        }
+
+        function renderListGroup(tableIds, containerId, isCompactRow = false) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = '';
+
+            const q = searchQuery.trim().toLowerCase();
+
+            tableIds.forEach(tableId => {
+                const table = seatingData[tableId];
+                if (!table) return;
+
+                const displayName = (table.name || '').trim();
+                const hasGuests = table.guests.length > 0;
+                const reserve = isReserveTable(table);
+
+                const col = document.createElement('div');
+                col.id = `col-${tableId}`;
+                col.dataset.tableId = tableId;
+
+                const cardStyle = reserve
+                    ? 'bg-white/45 border-dashed border-[#C8AE82]/85 hover:border-[#8C6D3F] hover:bg-white/80'
+                    : 'bg-white/80 border-[#DEC9A4] hover:border-[#8C6D3F] hover:bg-white shadow-sm';
+
+                const minHeightClass = isCompactRow ? 'min-h-[150px]' : 'min-h-[340px]';
+                col.className = `rounded-xl border px-2 py-2.5 flex flex-col cursor-pointer transition ${minHeightClass} ${cardStyle}`;
+                col.title = `點擊編輯 ${getEditModalLabel(table)}`;
+
+                // 放大字體的桌次團體名稱標題（不顯示 L/R 編號、不顯示人數）
+                const headerDiv = document.createElement('div');
+                const titleHit = q.length > 0 && displayName.toLowerCase().includes(q);
+                const titleSize = isCompactRow ? 'text-[17px]' : 'text-[19px]';
+                headerDiv.className = `text-center pb-2 mb-2 min-h-[34px] flex items-center justify-center border-b ${
+                    reserve ? 'border-dashed border-[#DEC9A4]/75' : 'border-[#DEC9A4]/90'
+                }`;
+                headerDiv.innerHTML = `<span class="${titleSize} font-bold tracking-wide ${reserve ? 'text-[#8C6D3F]' : 'text-[#3D5245]'} leading-tight break-words ${titleHit ? 'guest-search-hit' : ''}">${escapeHtml(displayName || '待定')}</span>`;
+                col.appendChild(headerDiv);
+
+                // 放大字體的賓客姓名清單
+                const listDiv = document.createElement('div');
+                listDiv.className = 'flex-1 flex flex-col gap-1 items-center justify-start text-center';
+
+                if (hasGuests) {
+                    const guestSize = isCompactRow ? 'text-[16px]' : 'text-[17px]';
+                    table.guests.forEach(guest => {
+                        const item = document.createElement('div');
+                        const isNA = guest.trim().toUpperCase() === 'NA';
+                        const isHit = q.length > 0 && !isNA && guest.toLowerCase().includes(q);
+
+                        item.className = isNA
+                            ? `${guestSize} text-[#B8A99A] italic leading-snug`
+                            : `${guestSize} font-medium text-[#38312B] leading-snug tracking-wide break-all ${isHit ? 'guest-search-hit' : ''}`;
+                        item.textContent = isNA ? '—' : guest;
+                        listDiv.appendChild(item);
+                    });
+                }
+
+                col.appendChild(listDiv);
+
+                col.addEventListener('mouseenter', () => setHoverPair(tableId, true));
+                col.addEventListener('mouseleave', () => setHoverPair(tableId, false));
+                col.addEventListener('click', () => openEditModal(tableId));
+
+                container.appendChild(col);
+            });
+        }
+
+        function updateToolbarStatsAndSearch() {
+            const allTables = Object.values(seatingData);
+            const filledGuestTables = allTables.filter(t => getRealGuestCount(t.guests) > 0).length;
+            const totalGuests = allTables.reduce((sum, t) => sum + getRealGuestCount(t.guests), 0);
+
+            const statsEl = document.getElementById('stats-summary');
+            if (statsEl) {
+                statsEl.textContent = `共 ${allTables.length} 桌 · 已填入 ${filledGuestTables} 桌名單（${totalGuests} 位）`;
+            }
+
+            const q = searchQuery.trim().toLowerCase();
+            const searchCountEl = document.getElementById('search-count');
+            const clearSearchBtn = document.getElementById('clear-search-btn');
+
+            if (clearSearchBtn) {
+                clearSearchBtn.classList.toggle('hidden', q.length === 0);
+            }
+
+            if (searchCountEl) {
+                if (q.length === 0) {
+                    searchCountEl.classList.add('hidden');
+                } else {
+                    let hitGuests = 0;
+                    let hitTables = 0;
+                    allTables.forEach(t => {
+                        const matchedInTable = t.guests.filter(g => g.trim().toUpperCase() !== 'NA' && g.toLowerCase().includes(q)).length;
+                        const nameMatched = t.name && t.name.toLowerCase().includes(q);
+                        if (matchedInTable > 0 || nameMatched) {
+                            hitTables++;
+                            hitGuests += matchedInTable;
+                        }
+                    });
+                    searchCountEl.classList.remove('hidden');
+                    if (hitTables > 0) {
+                        searchCountEl.className = 'text-xs font-bold whitespace-nowrap text-[#3D5245] bg-[#EFE6D5] px-2.5 py-1 rounded-lg border border-[#C8AE82]';
+                        searchCountEl.textContent = hitGuests > 0 ? `找到 ${hitGuests} 位（${hitTables} 桌）` : `找到 ${hitTables} 桌`;
+                    } else {
+                        searchCountEl.className = 'text-xs font-bold whitespace-nowrap text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200';
+                        searchCountEl.textContent = '無符合結果';
+                    }
+                }
+            }
+        }
+
+        function renderAll() {
+            renderFloorPlanTables();
+            renderMainTableList();
+            renderListGroup(LOWER_IDS, 'list-lower-grid', false);
+            renderListGroup(UPPER_IDS, 'list-upper-grid', true);
+            updateToolbarStatsAndSearch();
+        }
+
+        // 主桌名單橫幅 Hover 與點擊綁定
+        const mainColDiv = document.getElementById('col-MAIN');
+        if (mainColDiv) {
+            mainColDiv.addEventListener('mouseenter', () => setHoverPair('MAIN', true));
+            mainColDiv.addEventListener('mouseleave', () => setHoverPair('MAIN', false));
+            mainColDiv.addEventListener('click', () => openEditModal('MAIN'));
+        }
+
+        // 即時搜尋輸入監聽
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderAll();
+            });
+        }
+        if (clearSearchBtn) {
+            clearSearchBtn.addEventListener('click', () => {
+                searchQuery = '';
+                if (searchInput) {
+                    searchInput.value = '';
+                    searchInput.focus();
+                }
+                renderAll();
+            });
+        }
+
+        // ==========================================
+        // 5. 編輯單一桌次彈窗（含即時自動存檔與還原）
+        // ==========================================
+        const editModal = document.getElementById('edit-modal');
+        const editModalTitle = document.getElementById('edit-modal-title');
+        const editAutosaveHint = document.getElementById('edit-autosave-hint');
+        const editNameInput = document.getElementById('edit-table-name');
+        const editGuestsTextarea = document.getElementById('edit-table-guests');
+        const editGuestCounter = document.getElementById('edit-guest-counter');
+
+        function openEditModal(tableId) {
+            const table = seatingData[tableId];
+            if (!table) return;
+            currentEditTableId = tableId;
+            editOriginalSnapshot = {
+                name: table.name,
+                guests: [...table.guests]
+            };
+            editModalTitle.textContent = `編輯 ${getEditModalLabel(table)}`;
+            editAutosaveHint.textContent = '輸入即自動存檔';
+            editNameInput.value = table.name;
+            editNameInput.disabled = (tableId === 'MAIN');
+            editGuestsTextarea.value = table.guests.join('\n');
+            updateEditGuestCounter();
+            editModal.classList.remove('hidden');
+            editGuestsTextarea.focus();
+        }
+
+        function applyCurrentEditToState() {
+            if (!currentEditTableId || !seatingData[currentEditTableId]) return;
+            const targetTable = seatingData[currentEditTableId];
+            const newName = currentEditTableId === 'MAIN' ? '主桌' : editNameInput.value.trim();
+            const newGuests = editGuestsTextarea.value
+                .split('\n')
+                .map(s => s.trim())
+                .filter(s => s.length > 0);
+
+            targetTable.name = newName;
+            targetTable.guests = newGuests;
+            saveData();
+            renderAll();
+            editAutosaveHint.textContent = `已自動存檔 ${formatTimeNow()}`;
+        }
+
+        function scheduleEditAutoSave() {
+            if (!currentEditTableId) return;
+            updateAutosaveStatus('saving');
+            editAutosaveHint.textContent = '存檔中...';
+            clearTimeout(editAutoSaveTimer);
+            editAutoSaveTimer = setTimeout(() => {
+                applyCurrentEditToState();
+            }, 350);
+        }
+
+        function closeEditModal(commitPending = true) {
+            clearTimeout(editAutoSaveTimer);
+            if (commitPending && currentEditTableId && seatingData[currentEditTableId]) {
+                applyCurrentEditToState();
+            }
+            editModal.classList.add('hidden');
+            currentEditTableId = null;
+            editOriginalSnapshot = null;
+        }
+
+        function updateEditGuestCounter() {
+            const lines = editGuestsTextarea.value.split('\n').map(s => s.trim()).filter(Boolean);
+            const real = getRealGuestCount(lines);
+            editGuestCounter.textContent = `目前 ${real} 位`;
+        }
+
+        editNameInput.addEventListener('input', scheduleEditAutoSave);
+        editGuestsTextarea.addEventListener('input', () => {
+            updateEditGuestCounter();
+            scheduleEditAutoSave();
+        });
+        document.getElementById('close-edit-modal').addEventListener('click', () => closeEditModal(true));
+
+        document.getElementById('cancel-edit-btn').addEventListener('click', () => {
+            clearTimeout(editAutoSaveTimer);
+            if (currentEditTableId && seatingData[currentEditTableId] && editOriginalSnapshot) {
+                seatingData[currentEditTableId].name = editOriginalSnapshot.name;
+                seatingData[currentEditTableId].guests = [...editOriginalSnapshot.guests];
+                saveData();
+                renderAll();
+            }
+            closeEditModal(false);
+        });
+
+        document.getElementById('clear-table-btn').addEventListener('click', () => {
+            if (!currentEditTableId) return;
+            editGuestsTextarea.value = '';
+            updateEditGuestCounter();
+            scheduleEditAutoSave();
+        });
+
+        document.getElementById('save-edit-btn').addEventListener('click', () => {
+            if (!currentEditTableId || !seatingData[currentEditTableId]) return;
+            const savedLabel = getEditModalLabel(seatingData[currentEditTableId]);
+            closeEditModal(true);
+            showToast(`已儲存 ${savedLabel} 名單`);
+        });
+
+        // ==========================================
+        // 5-B. 海報主標題自動存檔
+        // ==========================================
+        const posterTitleEl = document.getElementById('poster-main-title');
+        if (posterTitleEl) {
+            posterTitleEl.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    posterTitleEl.blur();
+                }
+            });
+            posterTitleEl.addEventListener('input', () => {
+                updateAutosaveStatus('saving');
+                clearTimeout(titleAutoSaveTimer);
+                titleAutoSaveTimer = setTimeout(() => {
+                    saveMeta();
+                }, 400);
+            });
+            posterTitleEl.addEventListener('blur', () => {
+                clearTimeout(titleAutoSaveTimer);
+                if (!posterTitleEl.textContent.trim()) {
+                    posterTitleEl.textContent = DEFAULT_TITLE;
+                }
+                saveMeta();
+            });
+        }
+
+        // ==========================================
+        // 6. Excel / TSV 批次貼上（同時支援 3 欄與 2 欄格式）
+        // ==========================================
+        const pasteModal = document.getElementById('paste-modal');
+        const pasteTextarea = document.getElementById('paste-textarea');
+
+        document.getElementById('open-paste-btn').addEventListener('click', () => {
+            pasteModal.classList.remove('hidden');
+            pasteTextarea.focus();
+        });
+
+        function closePasteModal() {
+            pasteModal.classList.add('hidden');
+        }
+
+        document.getElementById('close-paste-modal').addEventListener('click', closePasteModal);
+        document.getElementById('cancel-paste-btn').addEventListener('click', closePasteModal);
+
+        function resolveTableIdByKey(key) {
+            const cleaned = key.trim().toUpperCase();
+            if (cleaned === '主桌' || cleaned === 'MAIN') return 'MAIN';
+            if (seatingData[cleaned]) return cleaned;
+            const matchedByName = Object.values(seatingData).find(
+                t => t.name && t.name.trim() === key.trim()
+            );
+            return matchedByName ? matchedByName.id : null;
+        }
+
+        document.getElementById('apply-paste-btn').addEventListener('click', () => {
+            const rawText = pasteTextarea.value.trim();
+            if (!rawText) {
+                showToast('請先貼上桌次與名單資料', 'error');
+                return;
+            }
+
+            const lines = rawText.split(/\r?\n/).filter(l => l.trim().length > 0);
+            const grouped = new Map(); // tableId -> { name: string|null, guests: string[] }
+
+            lines.forEach(rawLine => {
+                // 使用 Tab 切分以保留空白姓名欄
+                let cols = rawLine.split('\t').map(s => s.trim());
+                if (cols.length === 1) {
+                    cols = rawLine.trim().split(/\s+/);
+                }
+                if (cols.length < 2) return;
+
+                // 略過表頭
+                if (cols[0] === '桌次' && (cols[1] === '團體名稱' || cols[1] === '姓名')) {
+                    return;
+                }
+
+                const tableKey = cols[0];
+                const targetId = resolveTableIdByKey(tableKey);
+                if (!targetId) return;
+
+                let groupName = null;
+                let guestName = '';
+
+                if (cols.length >= 3) {
+                    // 3 欄格式：桌次 | 團體名稱 | 姓名
+                    groupName = cols[1] || null;
+                    guestName = cols[2] || '';
+                } else {
+                    // 2 欄格式：桌次或團體名稱 | 姓名
+                    guestName = cols[1] || '';
+                }
+
+                if (!grouped.has(targetId)) {
+                    grouped.set(targetId, { name: groupName, guests: [] });
+                }
+                const entry = grouped.get(targetId);
+                if (groupName && targetId !== 'MAIN') {
+                    entry.name = groupName;
+                }
+                if (guestName) {
+                    entry.guests.push(guestName);
+                }
+            });
+
+            if (grouped.size === 0) {
+                showToast('無法辨識桌次，請確認第一欄為 主桌、L1~L9、R1~R13 或現有團體名稱', 'error');
+                return;
+            }
+
+            let updatedCount = 0;
+            grouped.forEach((entry, tableId) => {
+                if (entry.name && tableId !== 'MAIN') {
+                    seatingData[tableId].name = entry.name;
+                }
+                seatingData[tableId].guests = entry.guests;
+                updatedCount++;
+            });
+
+            saveData();
+            renderAll();
+            pasteTextarea.value = '';
+            closePasteModal();
+            showToast(`成功匯入並更新 ${updatedCount} 桌名單！`);
+        });
+
+        // ==========================================
+        // 7. 純淨模式、匯出 PNG、備份匯出/匯入、列印、重設
+        // ==========================================
+        const exitPureBtn = document.getElementById('exit-pure-btn');
+        function setPureMode(enabled) {
+            document.body.classList.toggle('pure-mode', enabled);
+            if (exitPureBtn) exitPureBtn.classList.toggle('hidden', !enabled);
+        }
+
+        document.getElementById('pure-mode-btn').addEventListener('click', () => setPureMode(true));
+        if (exitPureBtn) {
+            exitPureBtn.addEventListener('click', () => setPureMode(false));
+        }
+
+        document.getElementById('print-btn').addEventListener('click', () => {
+            window.print();
+        });
+
+        // 匯出 JSON 備份檔
+        document.getElementById('export-backup-btn').addEventListener('click', () => {
+            try {
+                const titleText = posterTitleEl ? posterTitleEl.textContent.trim() : DEFAULT_TITLE;
+                const backupPayload = {
+                    app: 'HansGardenWeddingSeating',
+                    version: 3,
+                    exportedAt: new Date().toISOString(),
+                    title: titleText || DEFAULT_TITLE,
+                    seatingData
+                };
+                const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `涵花庭會館_座位圖備份_${new Date().toISOString().slice(0, 10)}.json`;
+                link.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('已下載備份檔（.json），隨時可匯入還原！');
+            } catch (err) {
+                console.error(err);
+                showToast('匯出備份失敗，請稍後再試', 'error');
+            }
+        });
+
+        // 匯入 JSON 備份檔
+        const importBackupInput = document.getElementById('import-backup-input');
+        document.getElementById('import-backup-btn').addEventListener('click', () => {
+            importBackupInput.value = '';
+            importBackupInput.click();
+        });
+
+        importBackupInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    const importedTables = parsed.seatingData || parsed;
+                    if (!isValidV3Data(importedTables)) {
+                        showToast('備份檔格式與目前 23 桌版型不符', 'error');
+                        return;
+                    }
+                    seatingData = importedTables;
+                    if (parsed.title && posterTitleEl) {
+                        posterTitleEl.textContent = parsed.title;
+                    }
+                    saveData();
+                    renderAll();
+                    showToast('已成功從備份檔還原全部桌次與標題！');
+                } catch (err) {
+                    console.error(err);
+                    showToast('讀取備份檔失敗，請確認檔案未損毀', 'error');
+                }
+            };
+            reader.readAsText(file, 'utf-8');
+        });
+
+        // 匯出高解析 PNG 圖檔
+        document.getElementById('export-png-btn').addEventListener('click', async () => {
+            const posterEl = document.getElementById('poster-canvas');
+            const btn = document.getElementById('export-png-btn');
+            if (!posterEl || typeof html2canvas === 'undefined') {
+                showToast('匯出工具載入中，請稍後再試', 'error');
+                return;
+            }
+
+            const originalBtnHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳</span><span>產圖中...</span>';
+
+            try {
+                if (document.fonts && document.fonts.ready) {
+                    await document.fonts.ready;
+                }
+                const canvas = await html2canvas(posterEl, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#FCFBF8',
+                    logging: false
+                });
+                const link = document.createElement('a');
+                link.download = `涵花庭會館_婚禮座位圖_${new Date().toISOString().slice(0, 10)}.png`;
+                link.href = canvas.toDataURL('image/png', 1.0);
+                link.click();
+                showToast('高解析婚禮座位圖 PNG 已匯出！');
+            } catch (err) {
+                console.error('匯出 PNG 失敗', err);
+                showToast('匯出 PNG 失敗，建議改用「列印 / PDF」儲存', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalBtnHtml;
+            }
+        });
+
+        // 重設確認彈窗
+        const resetModal = document.getElementById('reset-modal');
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            resetModal.classList.remove('hidden');
+        });
+        document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+            resetModal.classList.add('hidden');
+        });
+        document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+            seatingData = getDefaultData();
+            if (posterTitleEl) {
+                posterTitleEl.textContent = DEFAULT_TITLE;
+            }
+            saveData();
+            renderAll();
+            resetModal.classList.add('hidden');
+            showToast('已重設為最新報名表預設名單');
+        });
+
+        // 點擊彈窗背景關閉與 ESC 快捷鍵
+        [editModal, pasteModal, resetModal].forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    if (modal === editModal) {
+                        closeEditModal(true);
+                    } else {
+                        modal.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // ==========================================
+        // 8. 賓客手機掃碼查位模式（互動式 SVG 場地位置圖 + 全名快速查詢）
+        // ==========================================
+        const guestSearchForm = document.getElementById('guest-search-form');
+        const guestSearchInput = document.getElementById('guest-search-input');
+        const guestClearBtn = document.getElementById('guest-clear-btn');
+        const guestResultArea = document.getElementById('guest-result-area');
+        const guestMapContainer = document.getElementById('guest-map-container');
+        const guestAllTablesList = document.getElementById('guest-all-tables-list');
+
+        function getTableZoneDescription(tableId) {
+            if (tableId === 'MAIN') return '位於舞台正前方（主桌區）';
+            if (LOWER_IDS.includes(tableId)) return '位於星光走道下方（靠入口側）';
+            return '位於星光走道上方（靠內側區）';
+        }
+
+        function getCurrentPosterTitle() {
+            if (IS_GUEST_ONLY && APP_CONFIG.title) return APP_CONFIG.title;
+            const el = document.getElementById('poster-main-title');
+            return (el && el.textContent.trim()) ? el.textContent.trim() : DEFAULT_TITLE;
+        }
+
+        function renderGuestMapSvg(highlightIds = []) {
+            if (!guestMapContainer) return;
+            activeGuestHighlightIds = highlightIds;
+            const highlightSet = new Set(highlightIds);
+            const allIds = ['MAIN', ...UPPER_IDS, ...LOWER_IDS];
+
+            let circlesSvg = '';
+            let calloutsSvg = '';
+
+            allIds.forEach(tableId => {
+                const table = seatingData[tableId];
+                const pos = FLOOR_POSITIONS[tableId];
+                if (!table || !pos) return;
+
+                const cx = (pos.x / 100) * 1580;
+                const cy = (pos.y / 100) * 700;
+                const isMain = tableId === 'MAIN';
+                const r = isMain ? 58 : 48;
+                const isHit = highlightSet.has(tableId);
+                const reserve = !isMain && isReserveTable(table);
+                const displayName = (table.name || '').trim() || '待定';
+
+                const fill = isHit
+                    ? '#3D5245'
+                    : (isMain ? '#FBF6EC' : (reserve ? '#FCFBF8' : '#FFFFFF'));
+                const stroke = isHit
+                    ? '#C8AE82'
+                    : '#C8AE82';
+                const strokeWidth = isHit ? 5 : (isMain ? 3.5 : 2.5);
+                const dash = (!isHit && reserve) ? 'stroke-dasharray="7 5"' : '';
+                const textColor = isHit ? '#FCFBF8' : (reserve ? '#8C6D3F' : '#3D5245');
+                const fontSize = isMain ? 30 : (displayName.length <= 2 ? 26 : (displayName.length <= 4 ? 21 : 17));
+
+                const pulseRing = isHit
+                    ? `<circle cx="${cx}" cy="${cy}" r="${r + 14}" fill="none" stroke="#C8AE82" stroke-width="6" class="svg-pulse-ring"/>`
+                    : '';
+
+                circlesSvg += `
+                    <g class="guest-svg-table cursor-pointer" data-table-id="${tableId}">
+                        ${pulseRing}
+                        <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" ${dash}/>
+                        <text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central" fill="${textColor}" font-size="${fontSize}" font-weight="700" font-family="'Noto Serif TC', serif">${escapeHtml(displayName)}</text>
+                    </g>
+                `;
+
+                // 目標桌次上方顯示醒目「您在這裡」定位標籤
+                if (isHit) {
+                    const badgeY = Math.max(46, cy - r - 38);
+                    calloutsSvg += `
+                        <g pointer-events="none">
+                            <rect x="${cx - 66}" y="${badgeY - 22}" width="132" height="40" rx="20" fill="#B08949" stroke="#FFFFFF" stroke-width="3"/>
+                            <text x="${cx}" y="${badgeY - 2}" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="22" font-weight="700" font-family="'Noto Serif TC', serif">您在這裡</text>
+                            <polygon points="${cx - 9},${badgeY + 18} ${cx + 9},${badgeY + 18} ${cx},${badgeY + 29}" fill="#B08949"/>
+                        </g>
+                    `;
+                }
+            });
+
+            guestMapContainer.innerHTML = `
+                <svg viewBox="0 0 1580 700" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0" y="0" width="1580" height="700" fill="#FCFBF8"/>
+                    <!-- 外牆主框與入口缺口 -->
+                    <path d="M 18 18 H 1562 V 672 H 1468" stroke="#C8AE82" stroke-width="4" fill="none"/>
+                    <path d="M 1320 672 H 635" stroke="#C8AE82" stroke-width="4" fill="none"/>
+                    <path d="M 480 672 H 18 V 18" stroke="#C8AE82" stroke-width="4" fill="none"/>
+
+                    <!-- 左側設施區 -->
+                    <rect x="19" y="217" width="158" height="286" fill="#F8F3E8"/>
+                    <line x1="178" y1="18" x2="178" y2="555" stroke="#C8AE82" stroke-width="2.5"/>
+                    <line x1="18" y1="126" x2="178" y2="126" stroke="#C8AE82" stroke-width="2"/>
+                    <line x1="18" y1="216" x2="178" y2="216" stroke="#C8AE82" stroke-width="2"/>
+                    <line x1="18" y1="504" x2="178" y2="504" stroke="#C8AE82" stroke-width="2"/>
+                    <line x1="18" y1="555" x2="178" y2="555" stroke="#C8AE82" stroke-width="2"/>
+                    <line x1="108" y1="504" x2="108" y2="555" stroke="#C8AE82" stroke-width="2"/>
+
+                    <!-- 圓弧與突出牆體 -->
+                    <path d="M 178 206 Q 315 170 330 62" stroke="#C8AE82" stroke-width="2" fill="none"/>
+                    <rect x="330" y="18" width="322" height="44" fill="#FCFBF8" stroke="#C8AE82" stroke-width="2.5"/>
+                    <rect x="975" y="18" width="352" height="44" fill="#FCFBF8" stroke="#C8AE82" stroke-width="2.5"/>
+                    <path d="M 1327 62 Q 1358 128 1434 134" stroke="#C8AE82" stroke-width="2" fill="none"/>
+                    <polyline points="1434,134 1434,274 1460,274 1460,382 1562,382" stroke="#C8AE82" stroke-width="2.5" fill="none"/>
+
+                    <!-- 空間文字標籤 -->
+                    <text x="98" y="72" text-anchor="middle" dominant-baseline="central" fill="#8C6D3F" font-size="26" font-weight="700">男廁</text>
+                    <text x="98" y="171" text-anchor="middle" dominant-baseline="central" fill="#8C6D3F" font-size="26" font-weight="700">女廁</text>
+                    <text x="98" y="335" text-anchor="middle" dominant-baseline="central" fill="#3D5245" font-size="38" font-weight="700">舞</text>
+                    <text x="98" y="390" text-anchor="middle" dominant-baseline="central" fill="#3D5245" font-size="38" font-weight="700">台</text>
+                    <text x="63" y="530" text-anchor="middle" dominant-baseline="central" fill="#8C6D3F" font-size="18" font-weight="700">音控台</text>
+                    <text x="143" y="530" text-anchor="middle" dominant-baseline="central" fill="#8C6D3F" font-size="18" font-weight="700">服務桌</text>
+                    <text x="557" y="668" text-anchor="middle" dominant-baseline="central" fill="#8C6D3F" font-size="24" font-weight="700">入口</text>
+                    <text x="1394" y="668" text-anchor="middle" dominant-baseline="central" fill="#8C6D3F" font-size="24" font-weight="700">入口</text>
+
+                    <!-- 中央星光走道 -->
+                    <rect x="424" y="349" width="860" height="58" rx="29" fill="#FFFFFF" stroke="#C8AE82" stroke-width="2"/>
+                    <text x="854" y="378" text-anchor="middle" dominant-baseline="central" fill="#8C6D3F" font-size="22" font-weight="700" letter-spacing="14">星光走道</text>
+
+                    <!-- 6 根柱位 -->
+                    <circle cx="439" cy="274" r="10" fill="#7A4B3A"/>
+                    <circle cx="834" cy="274" r="10" fill="#7A4B3A"/>
+                    <circle cx="1229" cy="274" r="10" fill="#7A4B3A"/>
+                    <circle cx="439" cy="500" r="10" fill="#7A4B3A"/>
+                    <circle cx="834" cy="500" r="10" fill="#7A4B3A"/>
+                    <circle cx="1229" cy="500" r="10" fill="#7A4B3A"/>
+
+                    <!-- 23 桌圓桌與目標定位標記 -->
+                    ${circlesSvg}
+                    ${calloutsSvg}
+                </svg>
+            `;
+
+            // 綁定點擊任一圓桌檢視該桌詳細資訊
+            guestMapContainer.querySelectorAll('.guest-svg-table').forEach(node => {
+                node.addEventListener('click', () => {
+                    const tid = node.getAttribute('data-table-id');
+                    if (tid) showSingleTableInGuestView(tid);
+                });
+            });
+        }
+
+        function buildGuestResultCardHtml(table, matchedNames = [], isSelected = false) {
+            const displayName = (table.name || '').trim() || '未命名桌次';
+            const zoneText = getTableZoneDescription(table.id);
+            const validGuests = (table.guests || []).filter(g => g.trim() && g.trim().toUpperCase() !== 'NA');
+            const matchedSet = new Set(matchedNames);
+
+            const pillsHtml = validGuests.length > 0
+                ? validGuests.map(g => {
+                    const isHit = matchedSet.has(g);
+                    return `<span class="px-2.5 py-1 rounded-lg text-xs sm:text-sm ${
+                        isHit
+                            ? 'bg-[#3D5245] text-white font-bold shadow-sm'
+                            : 'bg-[#FAF6EE] text-[#4B4138] border border-[#E6D7BE]'
+                    }">${escapeHtml(g)}</span>`;
+                }).join('')
+                : '<span class="text-xs text-[#9C8D7E]">此桌名單尚未匯入</span>';
+
+            const greetingHtml = matchedNames.length > 0
+                ? `<div class="text-xs sm:text-sm text-[#8C6D3F] font-semibold">✨ 找到貴賓：<span class="text-[#3D5245] font-bold">${escapeHtml(matchedNames.join('、'))}</span></div>`
+                : `<div class="text-xs text-[#8C6D3F] font-semibold">📍 桌次詳情</div>`;
+
+            return `
+                <div class="guest-result-card cursor-pointer rounded-2xl border-2 ${
+                    isSelected ? 'border-[#3D5245] bg-white shadow-md' : 'border-[#DEC9A4] bg-white/90 hover:border-[#8C6D3F]'
+                } p-4 transition" data-table-id="${table.id}">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#EFE6D7]">
+                        <div>
+                            ${greetingHtml}
+                            <div class="mt-1 text-xl sm:text-2xl font-bold text-[#3D5245] tracking-wider">
+                                【${escapeHtml(displayName)}】
+                            </div>
+                        </div>
+                        <span class="px-3 py-1.5 rounded-full bg-[#F5EFE4] border border-[#DEC9A4] text-xs font-bold text-[#6F532C]">
+                            ${escapeHtml(zoneText)}
+                        </span>
+                    </div>
+                    <div class="mt-3">
+                        <div class="text-[11px] font-bold text-[#8C6D3F] mb-2">同桌貴賓名單：</div>
+                        <div class="flex flex-wrap gap-1.5">${pillsHtml}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showSingleTableInGuestView(tableId) {
+            const table = seatingData[tableId];
+            if (!table || !guestResultArea) return;
+            guestResultArea.innerHTML = buildGuestResultCardHtml(table, [], true);
+            renderGuestMapSvg([tableId]);
+        }
+
+        function renderGuestSearchResults(rawQuery) {
+            if (!guestResultArea) return;
+            const q = (rawQuery || '').trim().toLowerCase();
+            if (guestClearBtn) {
+                guestClearBtn.classList.toggle('hidden', q.length === 0);
+            }
+
+            if (q.length === 0) {
+                guestResultArea.innerHTML = `
+                    <div class="rounded-2xl bg-[#FAF6EE] border border-dashed border-[#C8AE82] px-4 py-4 text-center">
+                        <p class="text-sm font-medium text-[#5A5149]">請於上方輸入您的<strong>全名</strong>，下方平面圖會自動標示您的桌次位置。</p>
+                    </div>
+                `;
+                renderGuestMapSvg([]);
+                return;
+            }
+
+            const allIds = ['MAIN', ...LOWER_IDS, ...UPPER_IDS];
+            const matches = [];
+
+            allIds.forEach(tableId => {
+                const table = seatingData[tableId];
+                if (!table) return;
+                const matchedGuests = (table.guests || []).filter(g => {
+                    const cleaned = g.trim();
+                    return cleaned && cleaned.toUpperCase() !== 'NA' && cleaned.toLowerCase().includes(q);
+                });
+                const tableNameMatched = (table.name || '').toLowerCase().includes(q);
+
+                if (matchedGuests.length > 0 || tableNameMatched) {
+                    matches.push({ table, matchedGuests });
+                }
+            });
+
+            if (matches.length === 0) {
+                guestResultArea.innerHTML = `
+                    <div class="rounded-2xl bg-rose-50/80 border border-rose-200 px-4 py-4 text-center space-y-1">
+                        <p class="text-sm font-bold text-rose-800">查無「${escapeHtml(rawQuery.trim())}」的座位紀錄</p>
+                        <p class="text-xs text-rose-700/90">請確認姓名是否正確（可嘗試輸入姓氏或名字其中兩字），或洽詢現場招待人員為您引導！</p>
+                    </div>
+                `;
+                renderGuestMapSvg([]);
+                return;
+            }
+
+            const highlightIds = matches.map(m => m.table.id);
+            guestResultArea.innerHTML = matches
+                .map((m, idx) => buildGuestResultCardHtml(m.table, m.matchedGuests, idx === 0 || matches.length === 1))
+                .join('');
+
+            renderGuestMapSvg(highlightIds);
+
+            // 若有多筆結果，點擊任一卡片可單獨鎖定高亮該桌
+            guestResultArea.querySelectorAll('.guest-result-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const tid = card.getAttribute('data-table-id');
+                    if (tid) {
+                        renderGuestMapSvg([tid]);
+                        guestMapContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                });
+            });
+        }
+
+        function renderGuestAllTablesDirectory() {
+            if (!guestAllTablesList) return;
+            const allIds = ['MAIN', ...LOWER_IDS, ...UPPER_IDS];
+            guestAllTablesList.innerHTML = allIds.map(tableId => {
+                const table = seatingData[tableId];
+                if (!table) return '';
+                const displayName = (table.name || '').trim() || '待定';
+                const validGuests = (table.guests || []).filter(g => g.trim() && g.trim().toUpperCase() !== 'NA');
+                return `
+                    <button type="button" class="guest-dir-item text-left rounded-xl bg-white border border-[#DEC9A4]/80 hover:border-[#3D5245] p-3 transition shadow-xs" data-table-id="${tableId}">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-sm font-bold text-[#3D5245]">${escapeHtml(displayName)}</span>
+                            <span class="text-[10px] text-[#8C6D3F]">查看位置 →</span>
+                        </div>
+                        <p class="text-xs text-[#6B5E52] leading-relaxed line-clamp-2">
+                            ${validGuests.length > 0 ? escapeHtml(validGuests.join('、')) : '名單籌備中'}
+                        </p>
+                    </button>
+                `;
+            }).join('');
+
+            guestAllTablesList.querySelectorAll('.guest-dir-item').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tid = btn.getAttribute('data-table-id');
+                    if (tid) {
+                        showSingleTableInGuestView(tid);
+                        guestMapContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                });
+            });
+        }
+
+        function enterGuestMode(isPreview = true) {
+            const titleStr = getCurrentPosterTitle().replace('座位圖', '座位查詢');
+            const guestTitleEl = document.getElementById('guest-page-title');
+            if (guestTitleEl) guestTitleEl.textContent = titleStr;
+
+            const previewBanner = document.getElementById('guest-preview-banner');
+            if (previewBanner) {
+                previewBanner.classList.toggle('hidden', !isPreview);
+            }
+
+            document.body.classList.remove('pure-mode');
+            document.body.classList.add('guest-mode');
+
+            if (guestSearchInput) guestSearchInput.value = '';
+            renderGuestSearchResults('');
+            renderGuestAllTablesDirectory();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function exitGuestMode() {
+            if (IS_GUEST_ONLY) return;
+            document.body.classList.remove('guest-mode');
+            renderAll();
+        }
+
+        if (guestSearchForm) {
+            guestSearchForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (guestSearchInput) {
+                    guestSearchInput.blur(); // 收起手機鍵盤方便直接看結果與平面圖
+                    renderGuestSearchResults(guestSearchInput.value);
+                }
+            });
+        }
+        if (guestSearchInput) {
+            guestSearchInput.addEventListener('input', (e) => {
+                renderGuestSearchResults(e.target.value);
+            });
+        }
+        if (guestClearBtn) {
+            guestClearBtn.addEventListener('click', () => {
+                if (guestSearchInput) {
+                    guestSearchInput.value = '';
+                    guestSearchInput.focus();
+                }
+                renderGuestSearchResults('');
+            });
+        }
+
+        const previewGuestBtn = document.getElementById('preview-guest-btn');
+        if (previewGuestBtn) {
+            previewGuestBtn.addEventListener('click', () => enterGuestMode(true));
+        }
+        const exitGuestPreviewBtn = document.getElementById('exit-guest-preview-btn');
+        if (exitGuestPreviewBtn) {
+            exitGuestPreviewBtn.addEventListener('click', exitGuestMode);
+        }
+
+        // ==========================================
+        // 9. GitHub 專用 index.html 一鍵匯出 ＆ QR Code 圖卡產生器
+        // ==========================================
+        const qrModal = document.getElementById('qr-modal');
+        const qrUrlInput = document.getElementById('qr-url-input');
+        const qrRenderBox = document.getElementById('qrcode-render-box');
+        const qrCardTitle = document.getElementById('qr-card-title');
+
+        function renderQrCodePreview(urlStr) {
+            if (!qrRenderBox) return;
+            const cleaned = (urlStr || '').trim();
+            if (!cleaned) {
+                qrRenderBox.innerHTML = '<span class="text-[11px] text-[#A89B8C] px-3 leading-relaxed">請於左側貼上 GitHub Pages 網址以產生 QR Code</span>';
+                return;
+            }
+            if (typeof QRCode === 'undefined') {
+                qrRenderBox.innerHTML = '<span class="text-[11px] text-rose-600 px-2">QR Code 模組載入中，請稍後再試</span>';
+                return;
+            }
+            qrRenderBox.innerHTML = '';
+            try {
+                new QRCode(qrRenderBox, {
+                    text: cleaned,
+                    width: 152,
+                    height: 152,
+                    colorDark: '#3D5245',
+                    colorLight: '#FFFFFF',
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } catch (err) {
+                console.error('產生 QR Code 失敗', err);
+                qrRenderBox.innerHTML = '<span class="text-[11px] text-rose-600">網址格式無法轉換，請確認網址正確</span>';
+            }
+        }
+
+        function openQrModal() {
+            if (!qrModal) return;
+            if (qrCardTitle) {
+                qrCardTitle.textContent = getCurrentPosterTitle().replace('座位圖', '座位查詢');
+            }
+            if (qrUrlInput) {
+                qrUrlInput.value = savedQrUrl || '';
+            }
+            renderQrCodePreview(savedQrUrl);
+            qrModal.classList.remove('hidden');
+        }
+
+        function closeQrModal() {
+            if (qrModal) qrModal.classList.add('hidden');
+        }
+
+        const openQrModalBtn = document.getElementById('open-qr-modal-btn');
+        if (openQrModalBtn) openQrModalBtn.addEventListener('click', openQrModal);
+        const closeQrModalBtn = document.getElementById('close-qr-modal');
+        if (closeQrModalBtn) closeQrModalBtn.addEventListener('click', closeQrModal);
+        if (qrModal) {
+            qrModal.addEventListener('click', (e) => {
+                if (e.target === qrModal) closeQrModal();
+            });
+        }
+
+        const generateQrBtn = document.getElementById('generate-qr-btn');
+        if (generateQrBtn) {
+            generateQrBtn.addEventListener('click', () => {
+                const urlVal = qrUrlInput ? qrUrlInput.value.trim() : '';
+                if (!urlVal) {
+                    showToast('請先輸入你的 GitHub Pages 網址', 'error');
+                    return;
+                }
+                savedQrUrl = urlVal;
+                saveMeta();
+                renderQrCodePreview(urlVal);
+                showToast('已更新 QR Code 預覽！');
+            });
+        }
+
+        // 打包下載獨立、唯讀且內嵌最新名單的 GitHub Pages 專用 index.html
+        const exportGithubHtmlBtn = document.getElementById('export-github-html-btn');
+        if (exportGithubHtmlBtn) {
+            exportGithubHtmlBtn.addEventListener('click', () => {
+                try {
+                    const docClone = document.documentElement.cloneNode(true);
+                    const cloneBody = docClone.querySelector('body');
+                    if (cloneBody) {
+                        cloneBody.classList.remove('pure-mode');
+                        cloneBody.classList.add('guest-mode');
+                    }
+
+                    // 確保所有彈窗在匯出檔中皆為隱藏狀態
+                    docClone.querySelectorAll('.modal-overlay').forEach(m => m.classList.add('hidden'));
+
+                    // 清空執行期動態產生的節點，讓匯出檔案乾淨輕巧
+                    const dynamicIds = [
+                        'floor-tables-layer', 'list-MAIN-guests', 'list-lower-grid',
+                        'list-upper-grid', 'toast-container', 'guest-result-area',
+                        'guest-map-container', 'guest-all-tables-list', 'qrcode-render-box'
+                    ];
+                    dynamicIds.forEach(id => {
+                        const node = docClone.querySelector(`#${id}`);
+                        if (node) node.innerHTML = '';
+                    });
+
+                    // 寫入鎖定為賓客查位模式的最新正式名單設定
+                    const exportTitle = getCurrentPosterTitle();
+                    const configObj = {
+                        guestOnly: true,
+                        title: exportTitle,
+                        seatingData: seatingData
+                    };
+                    const safeJson = JSON.stringify(configObj).replace(/<\/script>/gi, '<\\/script>');
+                    const configScript = docClone.querySelector('#embedded-config');
+                    if (configScript) {
+                        configScript.textContent = `\n        window.__APP_CONFIG__ = ${safeJson};\n    `;
+                    }
+
+                    const titleTag = docClone.querySelector('title');
+                    if (titleTag) {
+                        titleTag.textContent = `${exportTitle.replace('座位圖', '座位查詢')} | 涵花庭會館`;
+                    }
+
+                    const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+                    const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = 'index.html';
+                    link.click();
+                    setTimeout(() => URL.revokeObjectURL(url), 1200);
+                    showToast('已下載賓客查位專用 index.html，可直接上傳至 GitHub Pages！');
+                } catch (err) {
+                    console.error('匯出 index.html 失敗', err);
+                    showToast('匯出網頁檔失敗，請稍後再試', 'error');
+                }
+            });
+        }
+
+        // 下載高解析涵花庭風格迎賓 QR Code 圖卡 PNG
+        const downloadQrCardBtn = document.getElementById('download-qr-card-btn');
+        if (downloadQrCardBtn) {
+            downloadQrCardBtn.addEventListener('click', async () => {
+                if (!savedQrUrl && (!qrUrlInput || !qrUrlInput.value.trim())) {
+                    showToast('請先貼上 GitHub Pages 網址並產生 QR Code', 'error');
+                    return;
+                }
+                if (qrUrlInput && qrUrlInput.value.trim() && qrUrlInput.value.trim() !== savedQrUrl) {
+                    savedQrUrl = qrUrlInput.value.trim();
+                    saveMeta();
+                    renderQrCodePreview(savedQrUrl);
+                }
+
+                const cardEl = document.getElementById('qr-card-preview');
+                if (!cardEl || typeof html2canvas === 'undefined') {
+                    showToast('產圖模組載入中，請稍後再試', 'error');
+                    return;
+                }
+
+                const originalText = downloadQrCardBtn.textContent;
+                downloadQrCardBtn.disabled = true;
+                downloadQrCardBtn.textContent = '⏳ 產圖中...';
+                try {
+                    if (document.fonts && document.fonts.ready) {
+                        await document.fonts.ready;
+                    }
+                    const canvas = await html2canvas(cardEl, {
+                        scale: 3,
+                        useCORS: true,
+                        backgroundColor: '#FCFBF8',
+                        logging: false
+                    });
+                    const link = document.createElement('a');
+                    link.download = `涵花庭會館_座位查詢QR圖卡_${new Date().toISOString().slice(0, 10)}.png`;
+                    link.href = canvas.toDataURL('image/png', 1.0);
+                    link.click();
+                    showToast('迎賓 QR Code 圖卡 PNG 已下載！');
+                } catch (err) {
+                    console.error('下載 QR 圖卡失敗', err);
+                    showToast('下載失敗，請稍後再試', 'error');
+                } finally {
+                    downloadQrCardBtn.disabled = false;
+                    downloadQrCardBtn.textContent = originalText;
+                }
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!editModal.classList.contains('hidden')) {
+                    closeEditModal(true);
+                } else if (!pasteModal.classList.contains('hidden')) {
+                    closePasteModal();
+                } else if (!resetModal.classList.contains('hidden')) {
+                    resetModal.classList.add('hidden');
+                } else if (qrModal && !qrModal.classList.contains('hidden')) {
+                    closeQrModal();
+                } else if (document.body.classList.contains('pure-mode')) {
+                    setPureMode(false);
+                }
+            }
+        });
+
+        // 啟動初始化（支援發布版自動進入賓客查位模式，或網址加上 ?mode=guest）
+        window.addEventListener('DOMContentLoaded', () => {
+            loadMeta();
+            const params = new URLSearchParams(window.location.search);
+            if (IS_GUEST_ONLY || params.get('mode') === 'guest') {
+                enterGuestMode(!IS_GUEST_ONLY);
+            } else {
+                renderAll();
+            }
+        });
+    </script>
+
+</body></html>
